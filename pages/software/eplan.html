@@ -70,14 +70,6 @@
   <h2 id="s4">Example: MCC Panel Design</h2>
   <p id="s4p">EPLAN is used to design an MCC panel: create schematics for motor starters, generate panel layout in 3D, produce wiring diagrams, and generate BOM. All data is linked for seamless updates.</p>
  </div>
- <div class="section">
-  <h2 id="s5">Training Articles</h2>
-  <p id="s5p">Free step-by-step EPLAN course — a new part every day.</p>
-  <ul id="list3">
-   <li>◆ <a href="../articles/eplan-part01.html" id="s5l1" style="color:#d4af37;text-decoration:none;font-weight:600;">Part 1 — Introduction & Installation of EPLAN (NEW)</a></li>
-   <li>◆ <a href="../articles/index.html" id="s5l2" style="color:#d4af37;text-decoration:none;font-weight:600;">Articles Archive — all series</a></li>
-  </ul>
- </div>
  <div class="back">
   <a href="javascript:history.back()" id="backlink">← Back</a>
  </div>
@@ -95,10 +87,6 @@ const lang = {
   list2: ['EPLAN Basics – Interface and project setup','Creating Schematics – Symbols and wiring','Panel Layout – Pro Panel 3D design','BOM and Reports – Parts management','Advanced – Macros and automation'],
   s4: 'Example: MCC Panel Design',
   s4p: 'EPLAN is used to design an MCC panel: create schematics for motor starters, generate panel layout in 3D, produce wiring diagrams, and generate BOM. All data is linked for seamless updates.',
-  s5: 'Training Articles',
-  s5p: 'Free step-by-step EPLAN course — a new part every day at 10:00 (Tehran time).',
-  s5l1: 'Part 1 — Introduction & Installation of EPLAN (NEW)',
-  s5l2: 'Articles Archive — all series',
   back: '← Back'
  },
  fa: {
@@ -112,10 +100,6 @@ const lang = {
   list2: ['مبانی EPLAN – رابط کاربری و راه‌اندازی پروژه','ایجاد شماتیک – نمادها و سیم‌کشی','چیدمان پنل – طراحی Pro Panel 3D','BOM و گزارش‌ها – مدیریت قطعات','پیشرفته – ماکروها و اتوماسیون'],
   s4: 'مثال: طراحی پنل MCC',
   s4p: 'از EPLAN برای طراحی پنل MCC استفاده می‌شود: ایجاد شماتیک برای استارت موتورها، تولید چیدمان پنل در 3D، تولید نمودارهای سیم‌کشی و تولید BOM. همه داده‌ها برای به‌روزرسانی یکپارچه متصل هستند.',
-  s5: 'مقالات آموزشی',
-  s5p: 'دوره رایگان گام‌به‌گام EPLAN — هر روز ساعت ۱۰ صبح یک قسمت جدید.',
-  s5l1: 'قسمت ۱ — مقدمه و نصب EPLAN (جدید)',
-  s5l2: 'آرشیو مقالات — همه سری‌ها',
   back: '← بازگشت'
  }
 };
@@ -129,10 +113,6 @@ function setLang(l) {
  document.getElementById('s3').textContent = t.s3;
  document.getElementById('s4').textContent = t.s4;
  document.getElementById('s4p').textContent = t.s4p;
- document.getElementById('s5').textContent = t.s5;
- document.getElementById('s5p').textContent = t.s5p;
- document.getElementById('s5l1').textContent = t.s5l1;
- document.getElementById('s5l2').textContent = t.s5l2;
  document.getElementById('backlink').textContent = t.back;
  ['list1','list2'].forEach(id => {
   const ul = document.getElementById(id);
