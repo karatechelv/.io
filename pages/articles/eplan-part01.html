@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقدمه و نصب EPLAN - آشنایی با محیط کار | قسمت ۱ از ۱۰</title>
+<meta name="description" content="آموزش صفر تا صد EPLAN از نصب تا حرفه‌ای. قسمت اول: نصب نرم‌افزار، آشنایی با محیط کار، تنظیمات اولیه برای طراحی تابلو برق صنعتی.">
+<meta name="keywords" content="EPLAN, آموزش EPLAN, تابلو برق, تابلو کنترل, برق صنعتی, اتوماسیون, KARATECH ELV">
+<meta property="og:title" content="مقدمه و نصب EPLAN - آشنایی با محیط کار">
+<meta property="og:description" content="قسمت اول از سری آموزش صفر تا صد EPLAN">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://karatechelv.github.io/_site/">
+<style>
+:root {
+  --bg: #0d0e12;
+  --bg-card: #1a1c24;
+  --purple: #5b3b8c;
+  --gold: #d4af37;
+  --gold-light: #f5dc82;
+  --text: #eef0f4;
+  --muted: #8e95a5;
+  --border: rgba(212, 175, 55, 0.2);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, rgba(91, 59, 140, 0.15), rgba(212, 175, 55, 0.05));
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.brand {
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 32px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+}
+.series-info {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(91, 59, 140, 0.3);
+  border: 1px solid var(--purple);
+  border-radius: 30px;
+  font-size: 14px;
+  color: var(--gold-light);
+}
+.progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin: 20px auto;
+  max-width: 400px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 10%;
+  border-radius: 4px;
+  box-shadow: 0 0 10px var(--gold);
+}
+.content {
+  padding: 30px 0;
+}
+h2 {
+  color: var(--gold-light);
+  font-size: 24px;
+  margin: 30px 0 15px;
+  padding-right: 15px;
+  border-right: 4px solid var(--gold);
+}
+h3 {
+  color: var(--text);
+  font-size: 20px;
+  margin: 25px 0 10px;
+}
+h4 {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+p {
+  margin-bottom: 15px;
+  color: var(--text);
+}
+.warning-box {
+  background: rgba(255, 100, 50, 0.1);
+  border-right: 4px solid #ff6432;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+.tip-box {
+  background: rgba(91, 59, 140, 0.15);
+  border-right: 4px solid var(--purple);
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+.code-block {
+  background: #000;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  text-align: left;
+  color: var(--gold-light);
+  margin: 15px 0;
+  overflow-x: auto;
+}
+.next-part-teaser {
+  background: linear-gradient(135deg, rgba(91, 59, 140, 0.3), rgba(212, 175, 55, 0.15));
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 40px 0 20px;
+  text-align: center;
+}
+.next-part-teaser h3 {
+  color: var(--gold-light);
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  padding: 15px;
+  background: var(--purple);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.back-link:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+}
+.footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">KARATECH ELV</div>
+  <h1>مقدمه و نصب EPLAN - آشنایی با محیط کار</h1>
+  <div class="series-info">📚 سری: آموزش صفر تا صد EPLAN | 📍 قسمت ۱ از ۱۰</div>
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+  <p style="color: var(--muted); font-size: 14px;">پیشرفت دوره: ۱۰٪</p>
+</div>
+
+<div class="content">
+
+<h2>مقدمه‌ای بر EPLAN</h2>
+<p>EPLAN یکی از قدرتمندترین نرم‌افزارهای طراحی تخصصی مدارهای الکتریکی و تابلوهای کنترل صنعتی است که توسط شرکت آلمانی EPLAN Software & Service توسعه یافته است. این نرم‌افزار به‌طور خاص برای مهندسان برق و طراحان تابلو طراحی شده و امکانات پیشرفته‌ای برای طراحی، مستندسازی و مدیریت پروژه‌های الکتریکی ارائه می‌دهد.</p>
+
+<p>در صنعت برق ایران، EPLAN به‌عنوان استاندارد طلایی برای طراحی تابلوهای کنترل صنعتی شناخته می‌شود. شرکت‌های بزرگ مانند صنایع فولاد، پتروشیمی و خودروسازی همگی از این نرم‌افزار استفاده می‌کنند. اگر قصد دارید به‌عنوان طراح تابلو در صنعت ایران فعالیت کنید، تسلط بر EPLAN یک ضرورت است.</p>
+
+<h2>نصب EPLAN Electric P8</h2>
+
+<h3>پیش‌نیازهای سیستم</h3>
+<p>قبل از نصب EPLAN، مطمئن شوید سیستم شما حداقل مشخصات زیر را دارد:</p>
+<p>• سیستم‌عامل: Windows 10 یا 11 (64-bit)<br>
+• پردازنده: Intel Core i5 یا بالاتر<br>
+• حافظه RAM: حداقل 8 گیگابایت (پیشنهادی 16 گیگابایت)<br>
+• فضای هارد: حداقل 10 گیگابایت فضای خالی<br>
+• کارت گرافیک: پشتیبانی از DirectX 11</p>
+
+<h3>مراحل نصب</h3>
+<p>نصب EPLAN شامل چند مرحله ساده است که در ادامه به‌تفصیل بررسی می‌کنیم:</p>
+
+<h4>گام ۱: دانلود و اجرای نصب‌کننده</h4>
+<p>پس از دریافت فایل نصبی از منبع معتبر، فایل را با دسترسی Administrator اجرا کنید. در صورتی که ویندوز شما از نسخه‌های قدیمی‌تر است، حتماً پیش‌نیازهای سیستم مانند .NET Framework 4.8 را نصب کنید.</p>
+
+<h4>گام ۲: انتخاب کامپوننت‌ها</h4>
+<p>در مرحله انتخاب کامپوننت‌ها، حتماً گزینه‌های زیر را فعال کنید:</p>
+<div class="code-block">EPLAN Electric P8
+EPLAN Fluid Engineering
+EPLAN PPE (Process Engineering)
+EPLAN API Development</div>
+
+<div class="warning-box">
+<strong>⚠️ نکته ایمنی:</strong> هرگز نسخه‌های کرک‌شده EPLAN را در محیط صنعتی استفاده نکنید. این نسخه‌ها ممکن است حاوی بدافزار باشند و در صورت بروز مشکل، پشتیبانی فنی در دسترس نخواهد بود. در صنعت ایران، نسخه‌های اورجینال با لایسنس سالانه قابل تهیه هستند.
+</div>
+
+<h2>آشنایی با محیط کار</h2>
+
+<p>پس از اولین اجرای EPLAN، با محیط کاری مواجه می‌شوید که شامل بخش‌های زیر است:</p>
+
+<h3>۱. نوار ابزار بالا (Ribbon)</h3>
+<p>نوار ابزار اصلی در بالای صفحه قرار دارد و تمام دستورات پرکاربرد در آن دسته‌بندی شده‌اند. تب‌های اصلی شامل: File، Insert، Edit، View، Project، Tools و Help هستند.</p>
+
+<h3>۲. پنل پروژه (Project Navigator)</h3>
+<p>این پنل در سمت چپ صفحه قرار دارد و ساختار درختی پروژه را نشان می‌دهد. تمام صفحات، قطعات و تنظیمات پروژه از اینجا مدیریت می‌شوند.</p>
+
+<h3>۳. فضای طراحی (Workspace)</h3>
+<p>بخش اصلی صفحه که در آن نقشه‌ها طراحی می‌شوند. این فضا قابلیت زوم و پن (Pan) را دارد و می‌توانید چندین صفحه را به‌صورت همزمان باز کنید.</p>
+
+<h3>۴. پنل خصوصیات (Properties)</h3>
+<p>این پنل در سمت راست قرار دارد و خصوصیات هر عنصر انتخاب‌شده را نشان می‌دهد. در اینجا می‌توانید اطلاعاتی مانند نام قطعه، تگ، توضیحات و سایر ویژگی‌ها را ویرایش کنید.</p>
+
+<div class="tip-box">
+<strong>💡 نکته حرفه‌ای:</strong> همیشه قبل از شروع کار، کلید میانبر <code>F1</code> را فشار دهید تا راهنمای کامل EPLAN باز شود. این راهنما شامل صدها آموزش ویدیویی و متنی است که یادگیری را تسریع می‌کند.
+</div>
+
+<h2>تنظیمات اولیه پروژه</h2>
+
+<p>پس از آشنایی با محیط کار، باید تنظیمات اولیه پروژه را انجام دهید. این تنظیمات شامل موارد زیر است:</p>
+
+<p>۱. انتخاب استاندارد نمادها (IEC 60617)<br>
+۲. تعریف واحد اندازه‌گیری (میلیمتر)<br>
+۳. تنظیم کاغذ طراحی (A3 یا A2)<br>
+۴. تعریف کدهای شناسایی قطعات<br>
+۵. تنظیم زبان پروژه (فارسی و انگلیسی)</p>
+
+<div class="code-block">مسیر: Options → Settings → User → Symbol Libraries
+استاندارد: IEC 60617 (انگلیسی)</div>
+
+<h2>جمع‌بندی</h2>
+
+<p>در این قسمت با EPLAN آشنا شدیم، نرم‌افزار را نصب کردیم و با محیط کاری آن به‌طور کلی آشنا شدیم. در قسمت بعد، اولین پروژه خود را ایجاد می‌کنیم و تنظیمات اولیه آن را به‌طور کامل انجام می‌دهیم.</p>
+
+<p>تمرین امروز: نرم‌افزار EPLAN را نصب کنید و محیط کاری آن را بررسی کنید. با کلیک بر روی تب‌های مختلف، با کارکرد هر کدام آشنا شوید. سؤالات خود را در نظرات ثبت کنید.</p>
+
+<div class="next-part-teaser">
+  <h3>🔜 قسمت بعد: پروژه جدید و تنظیمات اولیه - پایه‌های طراحی</h3>
+  <p>در قسمت بعد، اولین پروژه واقعی خود را در EPLAN ایجاد می‌کنیم. تنظیمات پیش‌فرض، تعریف صفحات، و انتخاب استانداردهای صحیح برای طراحی تابلو کنترل صنعتی را با هم بررسی می‌کنیم.</p>
+  <p>📅 فردا منتظرتان هستیم!</p>
+</div>
+
+<a href="https://karatechelv.github.io/_site/" class="back-link">🔗 بازگشت به سایت KARATECH ELV</a>
+
+</div>
+
+<div class="footer">
+  <p>⚡ KARATECH ELV | Engineering · Automation · Intelligence</p>
+  <p>محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+</div>
+
+</body>
+</html>

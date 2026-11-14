@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پروژه جدید و تنظیمات اولیه - پایه‌های طراحی | قسمت ۲ از ۱۰</title>
+<meta name="description" content="قسمت دوم سری آموزش صفر تا صد EPLAN: ساخت پروژه جدید، انتخاب قالب IEC_bas001، ساختار صفحات، شناسه‌گذاری مطابق IEC 81346 و تنظیمات اولیه برای طراحی تابلو برق صنعتی.">
+<meta name="keywords" content="EPLAN, آموزش EPLAN, پروژه جدید EPLAN, IEC_bas001, IEC 81346, تابلو برق, تابلو کنترل, برق صنعتی, اتوماسیون, KARATECH ELV">
+<meta property="og:title" content="پروژه جدید و تنظیمات اولیه - پایه‌های طراحی">
+<meta property="og:description" content="قسمت دوم از سری آموزش صفر تا صد EPLAN">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://karatechelv.github.io/_site/pages/articles/eplan-part02.html">
+<style>
+:root {
+  --bg: #0d0e12;
+  --bg-card: #1a1c24;
+  --purple: #5b3b8c;
+  --gold: #d4af37;
+  --gold-light: #f5dc82;
+  --text: #eef0f4;
+  --muted: #8e95a5;
+  --border: rgba(212, 175, 55, 0.2);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  padding: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, rgba(91, 59, 140, 0.15), rgba(212, 175, 55, 0.05));
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 30px;
+}
+.brand {
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 32px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+}
+.series-info {
+  display: inline-block;
+  padding: 8px 20px;
+  background: rgba(91, 59, 140, 0.3);
+  border: 1px solid var(--purple);
+  border-radius: 30px;
+  font-size: 14px;
+  color: var(--gold-light);
+}
+.progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin: 20px auto;
+  max-width: 400px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 20%;
+  border-radius: 4px;
+  box-shadow: 0 0 10px var(--gold);
+}
+.content {
+  padding: 30px 0;
+}
+h2 {
+  color: var(--gold-light);
+  font-size: 24px;
+  margin: 30px 0 15px;
+  padding-right: 15px;
+  border-right: 4px solid var(--gold);
+}
+h3 {
+  color: var(--text);
+  font-size: 20px;
+  margin: 25px 0 10px;
+}
+h4 {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+p {
+  margin-bottom: 15px;
+  color: var(--text);
+}
+.warning-box {
+  background: rgba(255, 100, 50, 0.1);
+  border-right: 4px solid #ff6432;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+.tip-box {
+  background: rgba(91, 59, 140, 0.15);
+  border-right: 4px solid var(--purple);
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+.code-block {
+  background: #000;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  text-align: left;
+  color: var(--gold-light);
+  margin: 15px 0;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th {
+  background: var(--purple);
+  color: var(--gold-light);
+  padding: 12px 15px;
+  font-size: 15px;
+  text-align: right;
+}
+td {
+  padding: 10px 15px;
+  border-top: 1px solid rgba(212, 175, 55, 0.12);
+  font-size: 14px;
+  color: var(--text);
+}
+td code {
+  color: var(--gold-light);
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  display: inline-block;
+}
+.next-part-teaser {
+  background: linear-gradient(135deg, rgba(91, 59, 140, 0.3), rgba(212, 175, 55, 0.15));
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  padding: 25px;
+  margin: 40px 0 20px;
+  text-align: center;
+}
+.next-part-teaser h3 {
+  color: var(--gold-light);
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  padding: 15px;
+  background: var(--purple);
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.back-link:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+}
+.footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">KARATECH ELV</div>
+  <h1>پروژه جدید و تنظیمات اولیه - پایه‌های طراحی</h1>
+  <div class="series-info">📚 سری: آموزش صفر تا صد EPLAN | 📍 قسمت ۲ از ۱۰</div>
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+  <p style="color: var(--muted); font-size: 14px;">پیشرفت دوره: ۲۰٪</p>
+</div>
+
+<div class="content">
+
+<h2>چرا تنظیمات اولیه، مهم‌ترین مرحله پروژه است؟</h2>
+<p>در پروژه‌های صنعتی واقعی، تجربه نشان داده که بیش از ۸۰٪ مشکلاتی که در مراحل پایانی پروژه ظاهر می‌شوند — از لیست قطعات اشتباه گرفته تا شماره‌گذاری ناهماهنگ صفحات و خطاهای گزارش‌گیری — ریشه در تنظیمات اولیه پروژه دارند. وقتی یک تابلوی کنترل ۵۰۰ صفحه‌ای طراحی می‌کنید، اصلاح ساختار پروژه در روز پنجاهم، یعنی بازکردن صدها صفحه و اصلاح دستی؛ اما همین کار در روز اول، فقط چند دقیقه وقت می‌گیرد.</p>
+
+<p>در این قسمت، اولین پروژه واقعی خود را می‌سازیم و تمام تنظیماتی را که یک طراح حرفه‌ای قبل از کشیدن حتی یک سیم بررسی می‌کند، گام‌به‌گام انجام می‌دهیم.</p>
+
+<h2>گام ۱: ایجاد پروژه جدید</h2>
+
+<p>برای ساخت پروژه جدید، از منوی بالا مسیر زیر را دنبال کنید:</p>
+
+<div class="code-block">Project → New
+میانبر: Ctrl + N (وقتی پنجره Page Navigator فعال است)</div>
+
+<p>پنجره‌ای باز می‌شود که سه فیلد کلیدی دارد: نام پروژه، مسیر ذخیره‌سازی و قالب پروژه (Template). قالب، مهم‌ترین انتخاب شما در این پنجره است؛ چون تمام تنظیمات پیش‌فرض — از کتابخانه نمادها تا قاب صفحات — از آن ارث می‌رسد.</p>
+
+<h3>انتخاب قالب درست: IEC_bas001</h3>
+<p>برای پروژه‌های مطابق استاندارد اروپایی و ایرانی، قالب پیش‌فرض <code>IEC_bas001.zw9</code> را انتخاب کنید. این قالب بر پایه استاندارد IEC 60617 پیکربندی شده و نمادهای آن دقیقاً همان نمادهایی هستند که در نقشه‌های تابلوهای صنعتی ایران رایج است. اگر با نقشه‌های آمریکایی (NFPA) کار می‌کنید، قالب NFPA_bas001 مناسب‌تر است.</p>
+
+<div class="warning-box">
+<strong>⚠️ خطای رایج:</strong> هرگز پروژه را با قالب Empty بسازید. در این حالت کتابخانه نمادها و فرم‌ها تنظیم نشده‌اند و بعداً هنگام تولید لیست قطعات (BOM) با داده‌های ناقص مواجه می‌شوید. قالب IEC_bas001 تمام زیرساخت‌ها را از قبل فراهم کرده است.
+</div>
+
+<h3>فایل پروژه چگونه ذخیره می‌شود؟</h3>
+<p>هر پروژه EPLAN از دو بخش تشکیل می‌شود: یک فایل اصلی با پسوند <code>.el8</code> و یک پوشه داده به نام <code>.edb</code> که مستندات، تصاویر و داده‌های پروژه را نگه می‌دارد. هنگام انتقال پروژه به سیستم دیگر، همیشه از ابزار Backup استفاده کنید تا هر دو بخش یکجا منتقل شوند:</p>
+
+<div class="code-block">Project → Organize → Backup</div>
+
+<h2>گام ۲: تنظیمات پروژه و زبان‌ها</h2>
+
+<p>پس از ساخت پروژه، تنظیمات آن را باز کنید تا نام شرکت، شماره سفارش و زبان‌های ترجمه را تعریف کنید:</p>
+
+<div class="code-block">Project → Properties → tab: Settings
+مسیر زبان‌ها: Options → Settings → Projects → [نام پروژه] → Management → Translation</div>
+
+<p>در بخش Translation، زبان اول پروژه را «de_DE» یا «en_US» و زبان دوم را «fa_IR» قرار دهید. از این پس، هر متنی که در خصوصیات قطعات وارد کنید، قابلیت نمایش در هر دو زبان را دارد — دقیقاً همان چیزی که برای تحویل نقشه به کارفرما و پیمانکار سیم‌کشی لازم است.</p>
+
+<div class="tip-box">
+<strong>💡 پاسخ سؤال دیروز:</strong> چرا در EPLAN از Copy/Paste معمولی برای قطعات استفاده نمی‌کنیم؟ چون کپی ساده، شکل قطعه را تکرار می‌کند اما شماره‌گذاری هوشمند و ارتباط بین‌صفحه‌ای را نمی‌سازد؛ نتیجه دو قطعه با تگ تکراری است. راه درست، استفاده از Window Macro برای بلوک‌های تکراری و فعال‌کردن شماره‌گذاری خودکار (Online Numbering) است — در قسمت‌های بعدی عمیقاً این روش را تمرین می‌کنیم.
+</div>
+
+<h2>گام ۳: ساختار صفحات و شناسه‌گذاری IEC</h2>
+
+<p>هر صفحه در EPLAN یک نام کامل دارد که از سه بخش تشکیل می‌شود و مطابق استاندارد IEC 81346 است:</p>
+
+<div class="code-block">=< بلوک عملکردی بالاتر > + < محل نصب > / < نام صفحه >
+مثال: =G01+A1-E1/1.3</div>
+
+<p>در این ساختار، علامت مساوی بلوک عملکردی را مشخص می‌کند (مثلاً G01 برای سیستم پمپاژ)، علامت بعلاوه محل نصب (رک یا تابلو) را نشان می‌دهد و عدد آخر، شماره صفحه در آن بلوک است. این قاعده باعث می‌شود در پروژه‌های چندتابلویی، هر صفحه دقیقاً مشخص کند به کدام تابلو و کدام بخش از فرآیند تعلق دارد.</p>
+
+<h3>انواع صفحه (Page Type)</h3>
+<p>هنگام ساخت هر صفحه جدید، باید نوع آن را مشخص کنید. مهم‌ترین انواع برای تابلو کنترل:</p>
+
+<table>
+<tr><th>نوع صفحه</th><th>کاربرد</th></tr>
+<tr><td>Multi-line Schematic</td><td>شماتیک اصلی مدار فرمان و قدرت — پرکاربردترین نوع</td></tr>
+<tr><td>Single-line Schematic</td><td>نمایش تک‌خطی تابلوهای توزیع برای گزارش به بهره‌بردار</td></tr>
+<tr><td>Panel Layout</td><td>نقشه چیدمان فیزیکی قطعات درون تابلو</td></tr>
+<tr><td>Overview</td><td>نمای کلی سیستم و ارتباط بلوک‌ها</td></tr>
+<tr><td>Terminal Diagram</td><td>نقشه ترمینال‌ها برای سیم‌کشی کارگاهی</td></tr>
+</table>
+
+<h2>مثال عملی: پروژه تابلوی کنترل پمپ دوزینگ</h2>
+
+<p>فرض کنید باید تابلوی کنترل یک پمپ دوزینگ در واحد تصفیه آب را طراحی کنید. ساختار صفحات پیشنهادی پروژه به این شکل است:</p>
+
+<table>
+<tr><th>نام کامل صفحه</th><th>محتوا</th></tr>
+<tr><td><code>=G01+A1/1.1</code></td><td>صفحه Overview — نمای کلی سیستم</td></tr>
+<tr><td><code>=G01+A1/1.2</code></td><td>مدار قدرت: کلید اتوماتیک، کنتاکتور و استارت موتور پمپ</td></tr>
+<tr><td><code>=G01+A1/1.3</code></td><td>مدار فرمان: رله حرارتی، شناور سطح، PLC</td></tr>
+<tr><td><code>=G01+A1/1.4</code></td><td>ورودی‌ها و خروجی‌های PLC</td></tr>
+<tr><td><code>=G01+A1/1.5</code></td><td>Panel Layout — چیدمان قطعات</td></tr>
+<tr><td><code>=G01+A1/1.6</code></td><td>Terminal Diagram — ترمینال‌های مسیر میدان</td></tr>
+</table>
+
+<p>همین که پروژه را با این ساختار شروع کنید، در مرحله مستندسازی (قسمت ۶ سری)، لیست قطعات و گزارش ترمینال‌ها به‌صورت خودکار و بدون خطا تولید می‌شود.</p>
+
+<h2>تمرین امروز</h2>
+<p>یک پروژه جدید با قالب <code>IEC_bas001.zw9</code> بسازید، نام آن را <code>Training-Pump-Control</code> بگذارید، دو زبان en_US و fa_IR را تعریف کنید و شش صفحه مطابق جدول بالا با نام‌گذاری کامل (<code>=G01+A1/1.1</code> تا <code>/1.6</code>) و نوع درست هر صفحه ایجاد کنید. در انتها پروژه را با ابزار Backup ذخیره کنید.</p>
+
+<h2>جمع‌بندی</h2>
+<p>در این قسمت اولین پروژه واقعی EPLAN را ساختیم: قالب درست را انتخاب کردیم، زبان‌های ترجمه را تعریف کردیم، با ساختار شناسه‌گذاری IEC 81346 آشنا شدیم و برای یک پروژه صنعتی واقعی، نقشه راه صفحات را چیدیم. این پایه‌سازی، تفاوت اصلی طراح حرفه‌ای و مبتدی است. در قسمت بعد وارد جذاب‌ترین بخش می‌شویم: کشیدن مدار فرمان با نمادهای واقعی IEC 60617.</p>
+
+<div class="next-part-teaser">
+  <h3>🔜 قسمت بعد: طراحی مدار فرمان با EPLAN - نمادها و تجهیزات</h3>
+  <p>در قسمت بعد، نمادهای کنتاکتور، رله، بی‌مِر و کلیدهای فرمان را از کتابخانه IEC 60617 فرا می‌گیریم و اولین مدار فرمان واقعی — استارت-استاپ موتور — را کامل می‌کشیم.</p>
+  <p>📅 فردا منتظرتان هستیم!</p>
+</div>
+
+<a href="https://karatechelv.github.io/_site/pages/articles/index.html" class="back-link">🔗 بازگشت به آرشیو مقالات</a>
+
+</div>
+
+<div class="footer">
+  <p>⚡ KARATECH ELV | Engineering · Automation · Intelligence</p>
+  <p>محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+</div>
+
+</body>
+</html>

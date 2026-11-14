@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Karatech ELV · Articles</title>
+ <meta name="description" content="Engineering articles: EPLAN, PLC, SCADA, Instrumentation and electrical calculations. New article every day — KARATECH ELV.">
+ <link rel="canonical" href="https://karatechelv.github.io/_site/pages/articles/index.html">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+ <style>
+ *{margin:0;padding:0;box-sizing:border-box}
+ body{background:#0d0e12;color:#eef0f4;font-family:'Vazirmatn',Tahoma,sans-serif;padding:40px 20px}
+ .container{max-width:1000px;margin:0 auto}
+ .header{display:flex;justify-content:space-between;align-items:center;padding:16px 30px;background:#1a1c24;border-radius:16px;margin-bottom:30px;flex-wrap:wrap;gap:10px}
+ .brand{font-weight:700;font-size:1.5rem;color:#fff}
+ .brand span{color:#d4af37}
+ .lang-btn{background:transparent;border:1px solid #333;color:#8e95a5;padding:5px 14px;border-radius:30px;cursor:pointer;font-size:.8rem;transition:.2s}
+ .lang-btn.active{background:#5b3b8c;border-color:#d4af37;color:#fff}
+ .lang-btn:hover{background:#5b3b8c;color:#fff}
+ .lang-switch{display:flex;gap:6px}
+ h1{color:#d4af37;font-size:2.2rem;margin-bottom:10px}
+ .sub{color:#8e95a5;font-size:1rem;line-height:1.8;margin-bottom:25px}
+ .series-title{color:#f5dc82;font-size:1.15rem;font-weight:700;margin:35px 0 15px;padding-right:12px;border-right:4px solid #d4af37}
+ .card{display:block;background:#1a1c24;padding:20px;border-radius:12px;margin-bottom:15px;border:1px solid rgba(212,175,55,0.08);text-decoration:none;transition:.25s;position:relative}
+ .card:hover{border-color:rgba(212,175,55,0.45);transform:translateY(-2px)}
+ .card h3{color:#f5dc82;font-size:1.15rem;margin-bottom:8px}
+ .card p{color:#b0b8c5;line-height:1.8;font-size:.95rem}
+ .card .meta{color:#8e95a5;font-size:.8rem;margin-top:10px}
+ .badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.72rem;font-weight:700;vertical-align:middle;margin-right:8px}
+ .badge.new{background:#5b3b8c;color:#fff;border:1px solid #d4af37}
+ .badge.soon{background:transparent;color:#8e95a5;border:1px solid #333}
+ .card.locked{opacity:.55;cursor:default}
+ .card.locked:hover{transform:none;border-color:rgba(212,175,55,0.08)}
+ .schedule{background:rgba(91,59,140,0.15);border:1px solid #5b3b8c;border-radius:12px;padding:18px 22px;margin:25px 0;color:#b0b8c5;line-height:1.9;font-size:.95rem}
+ .schedule b{color:#f5dc82}
+ .back{text-align:center;margin-top:30px}
+ .back a{color:#d4af37;text-decoration:none;font-weight:600;cursor:pointer}
+ .back a:hover{text-decoration:underline}
+ body.fa{direction:rtl}
+ body.fa .series-title{padding-right:12px;padding-left:0}
+ body.fa .badge{margin-right:0;margin-left:8px}
+ @media(max-width:768px){h1{font-size:1.8rem}}
+ </style>
+</head>
+<body>
+<div class="container">
+ <div class="header">
+  <div class="brand">KARATECH <span>ELV</span></div>
+  <div class="lang-switch">
+   <button class="lang-btn active" data-lang="en">EN</button>
+   <button class="lang-btn" data-lang="fa">FA</button>
+  </div>
+ </div>
+
+ <h1 id="title">Articles</h1>
+ <div class="sub" id="desc">Engineering knowledge, one article a day — practical, field-tested, industrial grade.</div>
+
+ <div class="series-title" id="series1">EPLAN — Zero to Hero (10 parts)</div>
+
+ <a class="card" href="eplan-part02.html">
+  <h3><span class="badge new" id="b2">NEW</span><span id="c2t">Part 2 — New Project & Initial Setup</span></h3>
+  <p id="c2p">Creating your first real project: choosing the IEC_bas001 template, project properties and translation languages, page structure with IEC 81346 identifiers, and a practical dosing-pump panel example.</p>
+  <div class="meta" id="c2m">📅 2026-11-14 · 9 min read</div>
+ </a>
+
+ <a class="card" href="eplan-part01.html">
+  <h3><span id="c1t">Part 1 — Introduction & Installation of EPLAN</span></h3>
+  <p id="c1p">Why EPLAN is the golden standard for control panel design, system requirements, step-by-step installation, and a full tour of the workspace: Ribbon, Project Navigator, Workspace, and Properties panels.</p>
+  <div class="meta" id="c1m">📅 2026-11-02 · 8 min read</div>
+ </a>
+
+ <div class="card locked">
+  <h3><span class="badge soon" id="b3">TOMORROW</span><span id="c3t">Part 3 — Control Circuit Design: Symbols & Devices</span></h3>
+  <p id="c3p">IEC 60617 symbols for contactors, relays and overload relays — and drawing your first real start-stop motor control circuit.</p>
+  <div class="meta" id="c3m">📅 2026-11-15</div>
+ </div>
+
+ <div class="card locked">
+  <h3><span class="badge soon">SOON</span><span id="c4t">Parts 4–10 — Power Circuits, Macros, BOM & More</span></h3>
+  <p id="c4p">Power circuits, parts management, documentation, a real panel project, and pro tips — one part every day.</p>
+ </div>
+
+ <div class="schedule" id="schedule">⏰ Daily schedule: a new article every day at 10:00 (Tehran time).</div>
+
+ <div class="back"><a href="../../" id="backlink">← Back to Main System</a></div>
+</div>
+<script>
+const lang = {
+ en: {
+  title: 'Articles',
+  desc: 'Engineering knowledge, one article a day — practical, field-tested, industrial grade.',
+  series1: 'EPLAN — Zero to Hero (10 parts)',
+  b2: 'NEW',
+  c2t: 'Part 2 — New Project & Initial Setup',
+  c2p: 'Creating your first real project: choosing the IEC_bas001 template, project properties and translation languages, page structure with IEC 81346 identifiers, and a practical dosing-pump panel example.',
+  c2m: '📅 2026-11-14 · 9 min read',
+  c1t: 'Part 1 — Introduction & Installation of EPLAN',
+  c1p: 'Why EPLAN is the golden standard for control panel design, system requirements, step-by-step installation, and a full tour of the workspace: Ribbon, Project Navigator, Workspace, and Properties panels.',
+  c1m: '📅 2026-11-02 · 8 min read',
+  b3: 'TOMORROW',
+  c3t: 'Part 3 — Control Circuit Design: Symbols & Devices',
+  c3p: 'IEC 60617 symbols for contactors, relays and overload relays — and drawing your first real start-stop motor control circuit.',
+  c3m: '📅 2026-11-15',
+  c4t: 'Parts 4–10 — Power Circuits, Macros, BOM & More',
+  c4p: 'Power circuits, parts management, documentation, a real panel project, and pro tips — one part every day.',
+  schedule: '⏰ Daily schedule: a new article is published every day at 10:00 (Tehran time). Follow the series in order and practice the daily exercise.',
+  back: '← Back to Main System'
+ },
+ fa: {
+  title: 'مقالات آموزشی',
+  desc: 'دانش مهندسی، روزی یک مقاله — عملی، میدانی، صنعتی.',
+  series1: 'سری EPLAN — صفر تا صد (۱۰ قسمت)',
+  b2: 'جدید',
+  c2t: 'قسمت ۲ — پروژه جدید و تنظیمات اولیه',
+  c2p: 'ساخت اولین پروژه واقعی: انتخاب قالب IEC_bas001، خصوصیات پروژه و زبان‌های ترجمه، ساختار صفحات با شناسه‌گذاری IEC 81346 و یک مثال عملی تابلوی کنترل پمپ دوزینگ.',
+  c2m: '📅 ۱۴۰۵/۰۸/۲۳ · ۹ دقیقه مطالعه',
+  c1t: 'قسمت ۱ — مقدمه و نصب EPLAN',
+  c1p: 'چرا EPLAN استاندارد طلایی طراحی تابلو کنترل است، پیش‌نیازهای سیستم، نصب گام‌به‌گام و آشنایی کامل با محیط کار: Ribbon، Project Navigator، فضای طراحی و پنل Properties.',
+  c1m: '📅 ۱۴۰۵/۰۸/۱۱ · ۸ دقیقه مطالعه',
+  b3: 'فردا',
+  c3t: 'قسمت ۳ — طراحی مدار فرمان: نمادها و تجهیزات',
+  c3p: 'نمادهای IEC 60617 برای کنتاکتور، رله و بی‌مِر — و کشیدن اولین مدار فرمان واقعی استارت-استاپ موتور.',
+  c3m: '📅 ۱۴۰۵/۰۸/۲۴',
+  c4t: 'قسمت‌های ۴ تا ۱۰ — مدار قدرت، ماکروها، BOM و …',
+  c4p: 'مدار قدرت، مدیریت قطعات، مستندسازی، یک پروژه تابلوی واقعی و ترفندهای حرفه‌ای — روزی یک قسمت.',
+  schedule: '⏰ برنامه روزانه: هر روز ساعت ۱۰ صبح یک مقاله جدید منتشر می‌شود. سری را به‌ترتیب دنبال کن و تمرین هر روز را انجام بده.',
+  back: '← بازگشت به سیستم اصلی'
+ }
+};
+function setLang(l) {
+ const t = lang[l]; if (!t) return;
+ document.getElementById('title').textContent = t.title;
+ document.getElementById('desc').textContent = t.desc;
+ document.getElementById('series1').textContent = t.series1;
+ document.getElementById('b2').textContent = t.b2;
+ document.getElementById('c2t').textContent = t.c2t;
+ document.getElementById('c2p').textContent = t.c2p;
+ document.getElementById('c2m').textContent = t.c2m;
+ document.getElementById('c1t').textContent = t.c1t;
+ document.getElementById('c1p').textContent = t.c1p;
+ document.getElementById('c1m').textContent = t.c1m;
+ document.getElementById('b3').textContent = t.b3;
+ document.getElementById('c3t').textContent = t.c3t;
+ document.getElementById('c3p').textContent = t.c3p;
+ document.getElementById('c3m').textContent = t.c3m;
+ document.getElementById('c4t').textContent = t.c4t;
+ document.getElementById('c4p').textContent = t.c4p;
+ document.getElementById('schedule').textContent = t.schedule;
+ document.getElementById('backlink').textContent = t.back;
+ document.body.classList.toggle('fa', l === 'fa');
+ document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+ localStorage.setItem('karatech-lang', l);
+}
+document.querySelectorAll('.lang-btn').forEach(btn => { btn.onclick = function() { setLang(this.dataset.lang); }; });
+setLang(localStorage.getItem('karatech-lang') || 'en');
+</script>
+</body>
+</html>
