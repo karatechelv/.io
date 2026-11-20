@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://karatechelv.github.io/_site/attendance.html</loc>
+    <lastmod>2026-11-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://karatechelv.github.io/_site/googlee6f30bd5ae6114eb.html</loc>
     <lastmod>2026-11-01</lastmod>
     <priority>0.6</priority>
@@ -68,6 +73,11 @@
   <url>
     <loc>https://karatechelv.github.io/_site/pages/articles/eplan-part02.html</loc>
     <lastmod>2026-11-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://karatechelv.github.io/_site/pages/articles/eplan-part03.html</loc>
+    <lastmod>2026-11-20</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

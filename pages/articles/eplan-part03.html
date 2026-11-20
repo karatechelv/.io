@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>طراحی مدار فرمان با EPLAN - نمادها و تجهیزات | قسمت ۳ از ۱۰</title>
+    <meta name="description" content="قسمت سوم سری آموزش صفر تا صد EPLAN: نمادهای استاندارد IEC 60617، شناسه‌گذاری تجهیزات بر اساس IEC 81346، کشیدن اولین مدار فرمان استارت-استاپ با حفظ، کراس‌ریفرنس و بررسی صحت پروژه.">
+    <meta name="keywords" content="EPLAN, آموزش EPLAN, مدار فرمان, IEC 60617, IEC 81346, استارت استاپ, کنتاکتور, بی‌مِر, کراس ریفرنس, تابلو برق, تابلو کنترل, برق صنعتی, اتوماسیون, KARATECH ELV">
+    <meta property="og:title" content="پروژه جدید و تنظیمات اولیه - پایه‌های طراحی">
+    <meta property="og:description" content="قسمت سوم از سری آموزش صفر تا صد EPLAN">
+    <meta property="og:type" content="article">
+    <link rel="canonical" href="https://karatechelv.github.io/_site/pages/articles/eplan-part03.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+:root {
+    --text-main: #ffffff;
+    --text-muted: #8b8f99;
+    --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --accent-indigo: #4d8bff;
+    --accent-cyan: #00f2ff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Playfair Display', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, #0a1a2e 0%, #04101f 40%, #000000 80%);
+    overflow-x: hidden;
+}
+body.rtl { font-family: 'Vazirmatn', sans-serif; direction: rtl; }
+body::after {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.04; pointer-events: none; z-index: 9999; mix-blend-mode: overlay;
+}
+
+/* ===== header ===== */
+.header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 40px; background: rgba(10, 20, 35, 0.6); backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(77, 139, 255, 0.15); position: sticky; top: 0; z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.brand { font-size: 1.4rem; font-weight: 700; letter-spacing: 1px; text-decoration: none; color: var(--text-main); }
+.brand span { color: var(--accent-indigo); font-style: italic; font-weight: 500; }
+body.rtl .brand { font-family: 'Markazi Text', sans-serif; font-size: 1.6rem; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+.breadcrumb a:hover { color: var(--accent-indigo); }
+.breadcrumb span { color: var(--accent-cyan); }
+body.rtl .breadcrumb { font-family: 'Vazirmatn', sans-serif; font-size: 1rem; }
+.datetime-widget { display: flex; flex-direction: column; align-items: center; font-size: 0.85rem; color: var(--text-muted); font-family: monospace; }
+.time-display { color: var(--accent-cyan); font-weight: 600; font-size: 1rem; }
+body.rtl .datetime-widget { font-family: 'Vazirmatn', monospace; }
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.back-btn {
+    background: transparent; border: 1px solid rgba(77, 139, 255, 0.3); color: var(--accent-indigo);
+    padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.3s;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.back-btn:hover { background: rgba(77, 139, 255, 0.1); box-shadow: 0 0 15px rgba(77, 139, 255, 0.2); }
+.lang-switch { display: flex; gap: 8px; }
+.lang-btn { background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.3s; }
+.lang-btn.active, .lang-btn:hover { background: rgba(77, 139, 255, 0.1); color: var(--accent-indigo); border-color: rgba(77, 139, 255, 0.3); }
+
+/* ===== main ===== */
+.main-content {
+    flex: 1; position: relative; display: flex; flex-direction: column; align-items: center;
+    padding: 60px 20px; max-width: 900px; margin: 0 auto; width: 100%;
+}
+.aurora { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; mix-blend-mode: screen; }
+.aurora-1 { width: 500px; height: 500px; background: rgba(77, 139, 255, 0.1); top: -10%; left: 10%; animation: drift1 15s ease-in-out infinite; }
+.aurora-2 { width: 400px; height: 400px; background: rgba(0, 242, 255, 0.06); bottom: -10%; right: 10%; animation: drift2 18s ease-in-out infinite; }
+@keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px, 50px) scale(1.1); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px, -30px) scale(1.2); } }
+
+.page-header { text-align: center; margin-bottom: 40px; position: relative; z-index: 2; width: 100%; }
+.page-icon { font-size: 3rem; color: var(--accent-indigo); margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--accent-indigo)); }
+.page-title { font-size: 2.5rem; font-weight: 300; font-style: italic; margin-bottom: 10px; color: rgba(255,255,255,0.95); }
+body.rtl .page-title { font-family: 'Markazi Text', sans-serif; font-style: normal; font-weight: 700; font-size: 3rem; }
+.page-title b { font-weight: 700; font-style: normal; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.page-desc { font-style: italic; color: rgba(255,255,255,0.4); font-size: 1rem; letter-spacing: 1px; max-width: 700px; margin: 0 auto; }
+body.rtl .page-desc { font-family: 'Vazirmatn', sans-serif; font-style: normal; font-size: 1.1rem; }
+
+/* ===== content cards ===== */
+.content-area { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; gap: 30px; }
+.content-card {
+    background: rgba(10, 20, 35, 0.4);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent-indigo);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+body.rtl .content-card { border-left: none; border-right: 3px solid var(--accent-indigo); }
+.content-card:hover { border-color: var(--accent-cyan); box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 15px rgba(0, 242, 255, 0.1); }
+.card-title { font-size: 1.5rem; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+body.rtl .card-title { font-family: 'Markazi Text', sans-serif; font-size: 1.8rem; font-weight: 600; }
+.card-title i { color: var(--accent-cyan); }
+.card-text { color: rgba(255,255,255,0.7); line-height: 1.8; font-size: 1rem; margin-bottom: 15px; }
+body.rtl .card-text { font-family: 'Vazirmatn', sans-serif; font-size: 1.1rem; }
+.card-text:last-child { margin-bottom: 0; }
+.card-text b { color: var(--accent-cyan); font-weight: 600; }
+.card-sub { font-size: 1.15rem; color: rgba(255,255,255,0.9); margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+body.rtl .card-sub { font-family: 'Markazi Text', sans-serif; font-size: 1.4rem; }
+.card-sub i { color: var(--accent-indigo); font-size: 0.85rem; }
+
+/* ===== tree links ===== */
+.tree-list { list-style: none; padding: 0; margin-top: 10px; }
+.tree-list li { border-bottom: 1px solid rgba(255,255,255,0.05); }
+.tree-list li:last-child { border-bottom: none; }
+.tree-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 15px 10px; font-size: 0.95rem; line-height: 1.6;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    transition: 0.3s ease; border-radius: 8px;
+}
+body.rtl .tree-link { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.tree-link i.bullet { color: var(--accent-cyan); font-size: 0.6rem; transition: 0.3s; }
+.tree-link i.arrow { margin-left: auto; color: var(--text-muted); font-size: 0.8rem; opacity: 0; transition: 0.3s; }
+body.rtl .tree-link i.arrow { margin-left: 0; margin-right: auto; }
+.tree-link:hover { color: var(--accent-cyan); background: rgba(0, 242, 255, 0.05); transform: translateX(10px); }
+body.rtl .tree-link:hover { transform: translateX(-10px); }
+.tree-link:hover i.bullet { color: var(--accent-indigo); transform: scale(1.5); }
+.tree-link:hover i.arrow { opacity: 1; color: var(--accent-cyan); }
+.tree-link.locked { pointer-events: none; opacity: 0.45; }
+.tree-link .part-no { color: var(--accent-indigo); font-weight: 600; }
+.tree-link .row-date { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; }
+body.rtl .tree-link .row-date { font-family: 'Vazirmatn', monospace; }
+
+/* ===== badges / chips ===== */
+.b-new, .b-soon, .b-tomorrow, .b-done {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 20px; margin: 0 6px; vertical-align: middle;
+}
+.b-new { background: rgba(0, 242, 255, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 255, 0.45); box-shadow: 0 0 12px rgba(0, 242, 255, 0.15); }
+.b-tomorrow { background: rgba(77, 139, 255, 0.12); color: var(--accent-indigo); border: 1px solid rgba(77, 139, 255, 0.45); }
+.b-soon { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.12); }
+.b-done { background: rgba(0, 255, 157, 0.1); color: #00ff9d; border: 1px solid rgba(0, 255, 157, 0.4); }
+.meta-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 35px; position: relative; z-index: 2; width: 100%; }
+.meta-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: var(--text-muted);
+    background: rgba(10, 20, 35, 0.5); border: 1px solid rgba(77, 139, 255, 0.2);
+    padding: 6px 14px; border-radius: 30px;
+}
+body.rtl .meta-chip { font-family: 'Vazirmatn', sans-serif; }
+.meta-chip i { color: var(--accent-cyan); font-size: 0.75rem; }
+
+/* ===== progress ===== */
+.progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; margin: 12px 0 8px; }
+.progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan)); box-shadow: 0 0 15px rgba(0, 242, 255, 0.4); transition: width 1.2s ease; }
+.progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
+body.rtl .progress-label { font-family: 'Vazirmatn', sans-serif; }
+
+/* ===== code / paths / tables ===== */
+.formula-link {
+    display: block; text-decoration: none; margin: 15px 0;
+    background: #050a14; border: 1px solid rgba(77, 139, 255, 0.2);
+    border-radius: 8px; padding: 15px 20px;
+    font-family: 'Courier New', monospace; color: var(--accent-cyan);
+    font-size: 1.1rem; direction: ltr; text-align: center;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+a.formula-link:hover { border-color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); transform: translateY(-2px); }
+.inline-code {
+    background: #050a14; border: 1px solid rgba(77, 139, 255, 0.25); border-radius: 5px;
+    font-family: 'Courier New', monospace; color: var(--accent-cyan);
+    padding: 2px 8px; font-size: 0.9em; direction: ltr; unicode-bidi: embed; display: inline-block;
+}
+.article-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95rem; }
+.article-table th {
+    text-align: right; padding: 12px 14px; color: var(--accent-cyan);
+    border-bottom: 2px solid rgba(77, 139, 255, 0.4); font-weight: 600; font-size: 0.9rem;
+}
+body:not(.rtl) .article-table th { text-align: left; }
+.article-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); line-height: 1.7; }
+body.rtl .article-table td, body.rtl .article-table th { font-family: 'Vazirmatn', sans-serif; }
+.article-table td code { font-family: 'Courier New', monospace; color: var(--accent-cyan); direction: ltr; unicode-bidi: embed; }
+.article-table tr:last-child td { border-bottom: none; }
+
+/* ===== tip / warning boxes ===== */
+.tip-box, .warning-box {
+    border-radius: 10px; padding: 18px 22px; margin: 20px 0;
+    font-size: 0.95rem; line-height: 1.9; color: rgba(255,255,255,0.75);
+}
+body.rtl .tip-box, body.rtl .warning-box { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.tip-box { background: rgba(0, 242, 255, 0.05); border-left: 3px solid var(--accent-cyan); }
+body.rtl .tip-box { border-left: none; border-right: 3px solid var(--accent-cyan); }
+.warning-box { background: rgba(255, 140, 66, 0.06); border-left: 3px solid #ff8c42; }
+body.rtl .warning-box { border-left: none; border-right: 3px solid #ff8c42; }
+.tip-box b { color: var(--accent-cyan); }
+.warning-box b { color: #ff8c42; }
+
+/* ===== dot list ===== */
+.dot-list { list-style: none; margin: 10px 0; }
+.dot-list li { padding: 9px 0; color: rgba(255,255,255,0.7); line-height: 1.8; display: flex; align-items: baseline; gap: 12px; }
+body.rtl .dot-list li { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.dot-list li::before { content: '\f111'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 0.5rem; color: var(--accent-cyan); flex-shrink: 0; }
+
+/* ===== article figures ===== */
+.article-figure { margin: 22px 0; }
+.article-figure .img-frame { background: #050a14; border: 1px solid rgba(77, 139, 255, 0.25); border-radius: 10px; padding: 8px; direction: ltr; transition: 0.3s; }
+.article-figure .img-frame:hover { border-color: rgba(0, 242, 255, 0.45); }
+.article-figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.article-figure.narrow { max-width: 380px; margin-left: auto; margin-right: auto; }
+.article-figure.mid { max-width: 580px; margin-left: auto; margin-right: auto; }
+.article-figure figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); text-align: center; line-height: 1.7; }
+body.rtl .article-figure figcaption { font-family: 'Vazirmatn', sans-serif; }
+.article-figure figcaption b { color: var(--accent-cyan); font-weight: 600; }
+
+/* ===== teaser + pager + footer ===== */
+.teaser-card {
+    position: relative; z-index: 2; text-align: center;
+    background: linear-gradient(135deg, rgba(77, 139, 255, 0.12), rgba(0, 242, 255, 0.05));
+    border: 1px solid rgba(0, 242, 255, 0.35); border-radius: 14px;
+    padding: 30px; margin-top: 10px;
+}
+.teaser-card h3 { color: #fff; font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+body.rtl .teaser-card h3 { font-family: 'Markazi Text', sans-serif; font-size: 1.7rem; }
+.teaser-card h3 i { color: var(--accent-cyan); }
+.teaser-card p { color: rgba(255,255,255,0.65); line-height: 1.8; font-size: 0.95rem; }
+body.rtl .teaser-card p { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.teaser-card .tomorrow { margin-top: 10px; color: var(--accent-indigo); font-size: 0.85rem; letter-spacing: 1px; }
+.pager { display: flex; gap: 15px; position: relative; z-index: 2; width: 100%; }
+.pager a, .pager span {
+    flex: 1; text-align: center; text-decoration: none; padding: 14px 18px; border-radius: 10px;
+    border: 1px solid rgba(77, 139, 255, 0.25); color: var(--accent-indigo); font-weight: 600; font-size: 0.9rem;
+    transition: 0.3s; background: rgba(10, 20, 35, 0.4);
+}
+.pager a:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0, 242, 255, 0.15); }
+.pager span.locked { opacity: 0.4; pointer-events: none; color: var(--text-muted); }
+body.rtl .pager a, body.rtl .pager span { font-family: 'Vazirmatn', sans-serif; }
+.footer {
+    text-align: center; padding: 30px 20px 40px; color: var(--text-muted);
+    font-size: 0.85rem; border-top: 1px solid rgba(77, 139, 255, 0.1);
+    margin-top: 60px; position: relative; z-index: 2; width: 100%;
+}
+body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
+.footer .f-brand { color: var(--text-main); font-weight: 700; letter-spacing: 1px; }
+.footer .f-brand span { color: var(--accent-indigo); font-style: italic; }
+.footer a { color: var(--accent-indigo); text-decoration: none; }
+.footer a:hover { color: var(--accent-cyan); }
+
+@media (max-width: 768px) {
+    .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
+    .datetime-widget { display: none; }
+    .main-content { padding: 30px 15px; }
+    .page-title { font-size: 1.8rem; }
+    body.rtl .page-title { font-size: 2.2rem; }
+    .content-card { padding: 20px; }
+    .tree-link:hover { transform: none; }
+    .pager { flex-direction: column; }
+    .article-table { font-size: 0.85rem; }
+    .article-table th, .article-table td { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <a class="brand" href="https://karatechelv.github.io/_site/">KARATECH <span>ELV</span></a>
+        <div class="breadcrumb"><a href="index.html" data-en="Articles" data-fa="مقالات">مقالات</a><i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i><span data-en="EPLAN · Part 3" data-fa="EPLAN · قسمت ۳">EPLAN · قسمت ۳</span></div>
+    </div>
+    <div class="datetime-widget">
+        <div class="date-display" id="dateDisplay"></div>
+        <div class="time-display" id="timeDisplay"></div>
+    </div>
+    <div class="header-actions">
+        <a href="index.html" class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i> <span data-en="Back to Articles" data-fa="بازگشت به مقالات">بازگشت به مقالات</span>
+        </a>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="fa">FA</button>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+
+    <div class="page-header">
+        <div class="page-icon"><i class="fas fa-diagram-project"></i></div>
+        <h1 class="page-title" data-en="Control Circuit Design — <b>Symbols &amp; Devices</b>" data-fa="طراحی مدار فرمان با EPLAN — <b>نمادها و تجهیزات</b>">طراحی مدار فرمان با EPLAN — <b>نمادها و تجهیزات</b></h1>
+        <p class="page-desc" data-en="Part 3 of 10 — from IEC 60617 symbols to your first real start-stop control circuit." data-fa="قسمت ۳ از ۱۰ — از نمادهای استاندارد IEC 60617 تا اولین مدار فرمان واقعی: استارت-استاپ.">قسمت ۳ از ۱۰ — از نمادهای استاندارد IEC 60617 تا اولین مدار فرمان واقعی: استارت-استاپ.</p>
+    </div>
+
+    <div class="meta-chips">
+        <span class="meta-chip"><i class="fas fa-graduation-cap"></i><span data-en="Series: EPLAN 101" data-fa="سری: آموزش صفر تا صد EPLAN">سری: آموزش صفر تا صد EPLAN</span></span>
+        <span class="meta-chip"><i class="fas fa-layer-group"></i><span data-en="Part 3 / 10" data-fa="قسمت ۳ از ۱۰">قسمت ۳ از ۱۰</span></span>
+        <span class="meta-chip"><i class="fas fa-calendar-day"></i><span data-en="Nov 20, 2026" data-fa="۱۴۰۵/۰۸/۲۹">۱۴۰۵/۰۸/۲۹</span></span>
+    </div>
+
+<div class="content-card">
+    <h2 class="card-title"><i class="fas fa-bars-progress"></i> <span data-en="Series Progress" data-fa="پیشرفت سری">پیشرفت سری</span></h2>
+    <div class="progress-track"><div class="progress-fill" style="width: 30%"></div></div>
+    <div class="progress-label"><span data-en="EPLAN 101 — Part 3 of 10 · 30% complete" data-fa="آموزش صفر تا صد EPLAN — قسمت ۳ از ۱۰ · پیشرفت ۳۰٪">آموزش صفر تا صد EPLAN — قسمت ۳ از ۱۰ · پیشرفت ۳۰٪</span></div>
+</div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Why the Control Circuit Is the Heart of the Panel" data-fa="چرا مدار فرمان، قلب تابلوی کنترل است؟">چرا مدار فرمان، قلب تابلوی کنترل است؟</span></h2>
+
+            <p class="card-text" data-fa="در هر تابلوی کنترل صنعتی، دو مدار موازی کنار هم زندگی می‌کنند: مدار قدرت که انرژی اصلی را به موتور می‌رساند و مدار فرمان که مغز تصمیم‌گیر تابلوست. مدار فرمان معمولاً با ولتاژ پایین‌تر — ۲۴ ولت DC یا ۲۳۰ ولت AC تغذیه‌شده از ترانس فرمان — کار می‌کند و وظیفه دارد منطق استارت و توقف، درهم‌قفل‌کردن‌ها (Interlock) و زنجیره حفاظت‌ها را اجرا کند. در EPLAN این دو مدار را روی صفحات جداگانه می‌کشیم؛ دقیقاً همان‌طور که در قسمت قبل صفحه‌های =G01+A1/1.2 برای قدرت و =G01+A1/1.3 برای فرمان را ساختیم." data-en="In every industrial control panel, two circuits live side by side: the power circuit that feeds the motor with the main energy, and the control circuit — the brain of the panel. The control circuit usually works at a lower voltage (24 VDC, or 230 VAC supplied from a control transformer) and is responsible for start/stop logic, interlocks and the protection chain. In EPLAN we draw these two circuits on separate pages — exactly as we built page =G01+A1/1.2 for power and =G01+A1/1.3 for control in the previous part.">در هر تابلوی کنترل صنعتی، دو مدار موازی کنار هم زندگی می‌کنند: مدار قدرت که انرژی اصلی را به موتور می‌رساند و مدار فرمان که مغز تصمیم‌گیر تابلوست. مدار فرمان معمولاً با ولتاژ پایین‌تر — ۲۴ ولت DC یا ۲۳۰ ولت AC تغذیه‌شده از ترانس فرمان — کار می‌کند و وظیفه دارد منطق استارت و توقف، درهم‌قفل‌کردن‌ها (Interlock) و زنجیره حفاظت‌ها را اجرا کند. در EPLAN این دو مدار را روی صفحات جداگانه می‌کشیم؛ دقیقاً همان‌طور که در قسمت قبل صفحه‌های =G01+A1/1.2 برای قدرت و =G01+A1/1.3 برای فرمان را ساختیم.</p>
+            <p class="card-text" data-fa="در این قسمت با نمادهای استاندارد IEC 60617 آشنا می‌شویم، قواعد شناسه‌گذاری تجهیزات را بر اساس IEC 81346 مرور می‌کنیم و در پایان، اولین مدار فرمان واقعی — استارت-استاپ موتور با حفظ — را کامل می‌کشیم." data-en="In this part we get to know the IEC 60617 standard symbols, review device tagging rules based on IEC 81346, and finish by drawing our first real control circuit: a motor start-stop with self-holding.">در این قسمت با نمادهای استاندارد IEC 60617 آشنا می‌شویم، قواعد شناسه‌گذاری تجهیزات را بر اساس IEC 81346 مرور می‌کنیم و در پایان، اولین مدار فرمان واقعی — استارت-استاپ موتور با حفظ — را کامل می‌کشیم.</p>
+
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-shapes"></i> <span data-en="Step 1 — IEC 60617 Symbols &amp; Device Tags" data-fa="گام ۱: نمادهای IEC 60617 و شناسه تجهیزات">گام ۱: نمادهای IEC 60617 و شناسه تجهیزات</span></h2>
+
+            <p class="card-text" data-fa="برای درج یک نماد در نقشه، از مسیر منوی زیر استفاده کنید (در نسخه‌های جدیدتر با رابط Ribbon، تب Insert و دکمه Symbol):" data-en="To insert a symbol into the drawing, follow this menu path (in newer Ribbon-based versions, the Insert tab and the Symbol button):">برای درج یک نماد در نقشه، از مسیر منوی زیر استفاده کنید (در نسخه‌های جدیدتر با رابط Ribbon، تب Insert و دکمه Symbol):</p>
+            <div class="formula-link">Insert → Symbol</div>
+            <p class="card-text" data-fa="در پنجره باز‌شده، خانواده نماد را انتخاب می‌کنید. قالب IEC_bas001 که در قسمت قبل انتخاب کردیم، کتابخانه نمادهای IEC 60617 را در اختیارتان می‌گذارد؛ نمادهایی که دقیقاً مطابق استاندارد بین‌المللی رسم شده‌اند: کنتاکتور با خط مورب روی کلید، کوئل (سیم‌پیچ) با مستطیل، و رله حرارتی بی‌مِر با مستطیلی که به کلید چسبیده است. این «زبان مشترک» باعث می‌شود نقشه شما برای هر مهندسی — از ایران تا آلمان — قابل‌خواندن باشد." data-en="In the dialog you pick the symbol family. The IEC_bas001 template chosen in the previous part gives you the IEC 60617 symbol library: symbols drawn exactly to the international standard — the contactor with a slanted bar over the contact, the coil as a rectangle, and the thermal overload relay drawn as a rectangle attached to the contact. This common language makes your drawing readable by any engineer, from Iran to Germany.">در پنجره باز‌شده، خانواده نماد را انتخاب می‌کنید. قالب IEC_bas001 که در قسمت قبل انتخاب کردیم، کتابخانه نمادهای IEC 60617 را در اختیارتان می‌گذارد؛ نمادهایی که دقیقاً مطابق استاندارد بین‌المللی رسم شده‌اند: کنتاکتور با خط مورب روی کلید، کوئل (سیم‌پیچ) با مستطیل، و رله حرارتی بی‌مِر با مستطیلی که به کلید چسبیده است. این «زبان مشترک» باعث می‌شود نقشه شما برای هر مهندسی — از ایران تا آلمان — قابل‌خواندن باشد.</p>
+            <h3 class="card-sub"><i class="fas fa-tag"></i> <span data-en="Device Tagging per IEC 81346" data-fa="شناسه‌گذاری تجهیزات بر اساس IEC 81346">شناسه‌گذاری تجهیزات بر اساس IEC 81346</span></h3>
+            <p class="card-text" data-fa="هر نمادی که روی نقشه می‌گذارید باید یک شناسه یکتا (Device Tag) بگیرد. حرف اول شناسه، نوع تجهیز را مشخص می‌کند و این قاعده در استاندارد IEC 81346 تعریف شده است:" data-en="Every symbol you place must receive a unique Device Tag. The first letter of the tag defines the equipment class — a rule defined by the IEC 81346 standard:">هر نمادی که روی نقشه می‌گذارید باید یک شناسه یکتا (Device Tag) بگیرد. حرف اول شناسه، نوع تجهیز را مشخص می‌کند و این قاعده در استاندارد IEC 81346 تعریف شده است:</p>
+            <table class="article-table">
+                <tr><th data-en="Letter" data-fa="حرف">حرف</th><th data-en="Equipment Class" data-fa="نوع تجهیز">نوع تجهیز</th><th data-en="Example" data-fa="مثال">مثال</th></tr>
+                <tr><td><code>K</code></td><td data-fa="رله‌ها و کوئل کنتاکتورها در مدار فرمان" data-en="Relays and contactor coils in the control circuit">رله‌ها و کوئل کنتاکتورها در مدار فرمان</td><td><code>K1</code></td></tr>
+                <tr><td><code>Q</code></td><td data-fa="کلیدهای قدرت و فیدرها — کلید اتوماتیک و کلید جداکننده" data-en="Power switchgear and feeders — circuit breakers, disconnectors">کلیدهای قدرت و فیدرها — کلید اتوماتیک و کلید جداکننده</td><td><code>Q1</code></td></tr>
+                <tr><td><code>F</code></td><td data-fa="تجهیزات حفاظتی — فیوز، بی‌مِر، رله ارت‌فالت" data-en="Protective devices — fuses, thermal overload, earth-fault relay">تجهیزات حفاظتی — فیوز، بی‌مِر، رله ارت‌فالت</td><td><code>F1</code></td></tr>
+                <tr><td><code>S</code></td><td data-fa="تجهیزات فرمان — دکمه‌ها، کلید چرخشی، لیمیت‌سوییچ" data-en="Command devices — pushbuttons, rotary switches, limit switches">تجهیزات فرمان — دکمه‌ها، کلید چرخشی، لیمیت‌سوییچ</td><td><code>S1</code></td></tr>
+                <tr><td><code>P</code></td><td data-fa="تجهیزات اندازه‌گیری و نمایش" data-en="Measuring and indicating instruments">تجهیزات اندازه‌گیری و نمایش</td><td><code>P1</code></td></tr>
+                <tr><td><code>H</code></td><td data-fa="تجهیزات سیگنال — لامپ‌های نشانگر و بیزر" data-en="Signal devices — indicator lamps and buzzers">تجهیزات سیگنال — لامپ‌های نشانگر و بیزر</td><td><code>H1</code></td></tr>
+                <tr><td><code>M</code></td><td data-fa="موتورها" data-en="Motors">موتورها</td><td><code>M1</code></td></tr>
+                <tr><td><code>X</code></td><td data-fa="ترمینال‌ها و بلوک‌های اتصال" data-en="Terminals and connection blocks">ترمینال‌ها و بلوک‌های اتصال</td><td><code>X1</code></td></tr>
+            </table>
+            <p class="card-text" data-fa="وقتی نماد را درج می‌کنید، EPLAN بر اساس نوع نماد، حرف شناسه را به‌صورت خودکار پیشنهاد می‌دهد و عدد ترتیبی را هنگام گذاشتن نماد بعدی یک واحد افزایش می‌دهد. همین خودکارشمندیِ ساده، همان چیزی است که در قسمت ۶ لیست قطعات (BOM) بی‌خطا تولید می‌کند." data-en="When you place a symbol, EPLAN automatically suggests the tag letter based on the symbol type and increments the ordinal number for the next device. This simple automation is exactly what produces an error-free bill of materials (BOM) in part 6.">وقتی نماد را درج می‌کنید، EPLAN بر اساس نوع نماد، حرف شناسه را به‌صورت خودکار پیشنهاد می‌دهد و عدد ترتیبی را هنگام گذاشتن نماد بعدی یک واحد افزایش می‌دهد. همین خودکارشمندیِ ساده، همان چیزی است که در قسمت ۶ لیست قطعات (BOM) بی‌خطا تولید می‌کند.</p>
+
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-arrows-turn-to-dots"></i> <span data-en="Step 2 — Drawing the Start-Stop Circuit" data-fa="گام ۲: کشیدن مدار استارت-استاپ">گام ۲: کشیدن مدار استارت-استاپ</span></h2>
+
+            <p class="card-text" data-fa="مدار استارت-استاپ، «سلام دنیا»ی دنیای کنترل است؛ اما همین مدار به‌ظاهر ساده، سه مفهوم بنیادی را در دل خود دارد: حفظ مدار (Self-Holding)، قطع توسط زنجیره حفاظت، و کراس‌ریفرنس. ابتدا منطق را بفهمیم، بعد در EPLAN بچینیمش:" data-en="The start-stop circuit is the “hello world” of the control world; yet this seemingly simple circuit carries three fundamental concepts: self-holding, tripping through the protection chain, and cross-referencing. Let's understand the logic first, then lay it out in EPLAN:">مدار استارت-استاپ، «سلام دنیا»ی دنیای کنترل است؛ اما همین مدار به‌ظاهر ساده، سه مفهوم بنیادی را در دل خود دارد: حفظ مدار (Self-Holding)، قطع توسط زنجیره حفاظت، و کراس‌ریفرنس. ابتدا منطق را بفهمیم، بعد در EPLAN بچینیمش:</p>
+            <div class="formula-link">S0(NC) + F1(NC) + [ S1(NO) ∥ K1_aux(NO) ] → K1 Coil</div>
+            <p class="card-text" data-fa="توالی کارکرد این‌گونه است: دکمه استارت S1 که نرمال‌باز (NO) است، کوئل کنتاکتور K1 را تحریک می‌کند. در همان لحظه، کنتاکت کمکی NO از خود K1 که به‌صورت موازی با S1 بسته شده، مسیر جریان را نگه می‌دارد؛ مدار «قفل» شده و با رهاکردن دکمه، کوئل برقرار می‌ماند. دکمه توقف S0 که نرمال‌بسته (NC) است سری با کل مجموعه قرار دارد و با فشردن آن، قفل می‌شکند. کنتاکت NC بی‌مِر F1 نیز سری قرار دارد تا در صورت اضافه‌بار موتور، مدار فرمان بی‌درنگ قطع شود — دقیقاً همان زنجیره حفاظتی که استاندارد از شما می‌خواهد." data-en="The sequence works like this: the start pushbutton S1 (normally open) energizes the K1 contactor coil. At the same instant, an NO auxiliary contact of K1 itself, wired in parallel with S1, keeps the current path closed — the circuit is “latched” and the coil stays energized after the button is released. The stop pushbutton S0 (normally closed) sits in series with the whole chain and breaks the latch when pressed. The NC contact of thermal overload F1 is also wired in series, so an motor overload instantly cuts the control circuit — exactly the protection chain the standard expects.">توالی کارکرد این‌گونه است: دکمه استارت S1 که نرمال‌باز (NO) است، کوئل کنتاکتور K1 را تحریک می‌کند. در همان لحظه، کنتاکت کمکی NO از خود K1 که به‌صورت موازی با S1 بسته شده، مسیر جریان را نگه می‌دارد؛ مدار «قفل» شده و با رهاکردن دکمه، کوئل برقرار می‌ماند. دکمه توقف S0 که نرمال‌بسته (NC) است سری با کل مجموعه قرار دارد و با فشردن آن، قفل می‌شکند. کنتاکت NC بی‌مِر F1 نیز سری قرار دارد تا در صورت اضافه‌بار موتور، مدار فرمان بی‌درنگ قطع شود — دقیقاً همان زنجیره حفاظتی که استاندارد از شما می‌خواهد.</p>
+            <h3 class="card-sub"><i class="fas fa-wand-magic-sparkles"></i> <span data-en="Cross-References — the Magic of EPLAN" data-fa="کراس‌ریفرنس — جادوی EPLAN">کراس‌ریفرنس — جادوی EPLAN</span></h3>
+            <p class="card-text" data-fa="در نقشه‌های کاغذی قدیمی، برای یافتن تمام کنتاکت‌های یک رله باید چند صفحه را ورق می‌زدید. در EPLAN، وقتی کوئل K1 و کنتاکت‌های آن همه شناسه یکسان K1 داشته باشند، شماره صفحه‌ی هر کنتاکت به‌صورت خودکار زیر کوئل و بالای هر کنتاکت نمایش داده می‌شود؛ حتی اگر کنتاکت در صفحه دیگری از پروژه باشد. مسیر فعال‌سازی این قابلیت:" data-en="In old paper drawings you had to flip through pages to find all the contacts of one relay. In EPLAN, when coil K1 and its contacts all share the same tag K1, the page number of every contact appears automatically under the coil and above each contact — even if the contact lives on another project page. Enable it here:">در نقشه‌های کاغذی قدیمی، برای یافتن تمام کنتاکت‌های یک رله باید چند صفحه را ورق می‌زدید. در EPLAN، وقتی کوئل K1 و کنتاکت‌های آن همه شناسه یکسان K1 داشته باشند، شماره صفحه‌ی هر کنتاکت به‌صورت خودکار زیر کوئل و بالای هر کنتاکت نمایش داده می‌شود؛ حتی اگر کنتاکت در صفحه دیگری از پروژه باشد. مسیر فعال‌سازی این قابلیت:</p>
+            <div class="formula-link">Options → Settings → Projects → [Project] → Devices → Cross-references</div>
+            <div class="tip-box" data-fa="<b>💡 نکته حرفه‌ای:</b> برای مدار فرمان همیشه نماد «کنتاکت کمکی» را انتخاب کنید، نه نماد کنتاکت اصلی قدرت. این دو نماد از نظر گرافیکی به هم شبیه‌اند اما در گزارش‌های لیست قطعات، دیتای قطعه و اتصالاتشان متفاوت است؛ انتخاب اشتباه، بعداً در مرحله مستندسازی هزینه‌ساز می‌شود." data-en="<b>💡 Pro tip:</b> For the control circuit always pick the auxiliary contact symbol, not the main power contact symbol. The two look graphically similar but carry different part data and connection sets in BOM reports; the wrong choice becomes costly at the documentation stage."><b>💡 نکته حرفه‌ای:</b> برای مدار فرمان همیشه نماد «کنتاکت کمکی» را انتخاب کنید، نه نماد کنتاکت اصلی قدرت. این دو نماد از نظر گرافیکی به هم شبیه‌اند اما در گزارش‌های لیست قطعات، دیتای قطعه و اتصالاتشان متفاوت است؛ انتخاب اشتباه، بعداً در مرحله مستندسازی هزینه‌ساز می‌شود.</div>
+            <div class="warning-box" data-fa="<b>⚠️ خطای رایج:</b> گذاشتن کوئل بدون Device Tag یا با شناسه تکراری. اگر دو قطعه شناسه یکسان بگیرند، کراس‌ریفرنس‌ها به هم می‌ریزند و لیست قطعات نادرست تولید می‌شود. پیش از ادامه طراحی، با مسیر زیر صحت پروژه را بررسی کنید تا خطاها و هشدارها را ببینید." data-en="<b>⚠️ Common mistake:</b> placing a coil without a Device Tag or with a duplicate one. Two devices sharing the same tag scramble cross-references and produce a wrong bill of materials. Before going further, run a project check via the path below to see all errors and warnings."><b>⚠️ خطای رایج:</b> گذاشتن کوئل بدون Device Tag یا با شناسه تکراری. اگر دو قطعه شناسه یکسان بگیرند، کراس‌ریفرنس‌ها به هم می‌ریزند و لیست قطعات نادرست تولید می‌شود. پیش از ادامه طراحی، با مسیر زیر صحت پروژه را بررسی کنید تا خطاها و هشدارها را ببینید.</div>
+            <div class="formula-link">Project data → Check project</div>
+
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-industry"></i> <span data-en="Practical Example — Dosing Pump Control (Continued)" data-fa="مثال عملی: کنترل پمپ دوزینگ (ادامه پروژه)">مثال عملی: کنترل پمپ دوزینگ (ادامه پروژه)</span></h2>
+
+            <p class="card-text" data-fa="پروژه Training-Pump-Control را که دیروز ساختید باز کنید و به صفحه =G01+A1/1.3 بروید. تجهیزات مدار فرمان پمپ دوزینگ این‌ها هستند:" data-en="Open the Training-Pump-Control project you created yesterday and go to page =G01+A1/1.3. The dosing-pump control circuit uses these devices:">پروژه Training-Pump-Control را که دیروز ساختید باز کنید و به صفحه =G01+A1/1.3 بروید. تجهیزات مدار فرمان پمپ دوزینگ این‌ها هستند:</p>
+            <table class="article-table">
+                <tr><th data-en="Device" data-fa="تجهیز">تجهیز</th><th data-en="Type" data-fa="نوع">نوع</th><th data-en="Role in the Circuit" data-fa="نقش در مدار">نقش در مدار</th></tr>
+                <tr><td><code>S0</code></td><td data-fa="دکمه قرمز، نرمال‌بسته" data-en="Red pushbutton, normally closed">دکمه قرمز، نرمال‌بسته</td><td data-fa="توقف پمپ و شکستن قفل مدار" data-en="Stopping the pump and breaking the latch">توقف پمپ و شکستن قفل مدار</td></tr>
+                <tr><td><code>S1</code></td><td data-fa="دکمه سبز، نرمال‌باز" data-en="Green pushbutton, normally open">دکمه سبز، نرمال‌باز</td><td data-fa="استارت پمپ" data-en="Starting the pump">استارت پمپ</td></tr>
+                <tr><td><code>K1</code></td><td data-fa="کنتاکتور با کوئل ۲۴VDC" data-en="Contactor with 24VDC coil">کنتاکتور با کوئل ۲۴VDC</td><td data-fa="راه‌اندازی موتور پمپ + کنتاکت کمکی برای حفظ" data-en="Driving the pump motor + auxiliary contact for self-holding">راه‌اندازی موتور پمپ + کنتاکت کمکی برای حفظ</td></tr>
+                <tr><td><code>F1</code></td><td data-fa="رله حرارتی (بی‌مِر)" data-en="Thermal overload relay">رله حرارتی (بی‌مِر)</td><td data-fa="حفاظت موتور در برابر اضافه‌بار" data-en="Motor protection against overload">حفاظت موتور در برابر اضافه‌بار</td></tr>
+                <tr><td><code>H1</code></td><td data-fa="لامپ نشانگر سبز" data-en="Green indicator lamp">لامپ نشانگر سبز</td><td data-fa="نشانگر کارکرد پمپ، کنترل‌شده با کنتاکت NO دیگر از K1" data-en="Pump-running indicator, driven by another NO contact of K1">نشانگر کارکرد پمپ، کنترل‌شده با کنتاکت NO دیگر از K1</td></tr>
+            </table>
+            <p class="card-text" data-fa="روی همین صفحه، بعد از مدار فرمان، لامپ H1 را با یک کنتاکت NO دیگر از K1 موازی ببندید. از این پس هر بار که پمپ استارت بخورد، لامپ سبز روشن می‌شود و اپراتور از راه دور هم وضعیت را می‌بیند. دقت کنید که این کنتاکت سوم نیز شناسه K1 می‌گیرد و در کراس‌ریفرنس کوئل ظاهر می‌شود." data-en="On the same page, after the control rung, connect lamp H1 through yet another NO contact of K1 in parallel. From now on, every time the pump starts, the green lamp lights up and the operator can see the status from a distance. Note that this third contact also carries tag K1 and appears in the coil's cross-reference.">روی همین صفحه، بعد از مدار فرمان، لامپ H1 را با یک کنتاکت NO دیگر از K1 موازی ببندید. از این پس هر بار که پمپ استارت بخورد، لامپ سبز روشن می‌شود و اپراتور از راه دور هم وضعیت را می‌بیند. دقت کنید که این کنتاکت سوم نیز شناسه K1 می‌گیرد و در کراس‌ریفرنس کوئل ظاهر می‌شود.</p>
+
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-pen-to-square"></i> <span data-en="Today's Exercise" data-fa="تمرین امروز">تمرین امروز</span></h2>
+
+            <p class="card-text" data-fa="در پروژه Training-Pump-Control و روی صفحه =G01+A1/1.3، مدار استارت-استاپ بالا را با پنج تجهیز جدول کامل بکشید: نمادها را از مسیر Insert → Symbol درج کنید، شناسه‌ها را مطابق جدول بدهید، اتصالات را با ابزار Connection ببندید و در پایان با Project data → Check project خطاها را بررسی کنید. اگر زیر کوئل K1 شماره صفحه کنتاکت کمکی نمایش داده شد، تمرین را درست انجام داده‌اید." data-en="In the Training-Pump-Control project, on page =G01+A1/1.3, draw the full start-stop circuit with the five devices from the table: insert symbols via Insert → Symbol, assign the tags exactly as listed, close the wires with the Connection tool, and finally run Project data → Check project to review errors. If the coil K1 shows the auxiliary contact's page number beneath it, you have done the exercise correctly.">در پروژه Training-Pump-Control و روی صفحه =G01+A1/1.3، مدار استارت-استاپ بالا را با پنج تجهیز جدول کامل بکشید: نمادها را از مسیر Insert → Symbol درج کنید، شناسه‌ها را مطابق جدول بدهید، اتصالات را با ابزار Connection ببندید و در پایان با Project data → Check project خطاها را بررسی کنید. اگر زیر کوئل K1 شماره صفحه کنتاکت کمکی نمایش داده شد، تمرین را درست انجام داده‌اید.</p>
+
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-flag-checkered"></i> <span data-en="Summary" data-fa="جمع‌بندی">جمع‌بندی</span></h2>
+
+            <p class="card-text" data-fa="امروز نمادهای استاندارد IEC 60617 را شناختیم، قواعد شناسه‌گذاری IEC 81346 را با جدول حروف تمرین کردیم و اولین مدار فرمان واقعی — استارت-استاپ با حفظ — را طراحی کردیم؛ همچنین با کراس‌ریفرنس، تفاوت کنتاکت کمکی و اصلی، و ابزار Check project آشنا شدیم. در قسمت بعد به سمت مدار قدرت می‌رویم: چیدمان کلید اتوماتیک، کنتاکت اصلی کنتاکتور، بی‌مِر و موتور، و اتصال منطقی آن به همین مدار فرمان." data-en="Today we learned the IEC 60617 standard symbols, practiced IEC 81346 tagging with the letter table, and designed our first real control circuit — a self-holding start-stop; we also met cross-references, the auxiliary-vs-main contact difference, and the Check project tool. In the next part we move to the power circuit: laying out the circuit breaker, main contacts, overload relay and motor, and logically tying it to today's control circuit.">امروز نمادهای استاندارد IEC 60617 را شناختیم، قواعد شناسه‌گذاری IEC 81346 را با جدول حروف تمرین کردیم و اولین مدار فرمان واقعی — استارت-استاپ با حفظ — را طراحی کردیم؛ همچنین با کراس‌ریفرنس، تفاوت کنتاکت کمکی و اصلی، و ابزار Check project آشنا شدیم. در قسمت بعد به سمت مدار قدرت می‌رویم: چیدمان کلید اتوماتیک، کنتاکت اصلی کنتاکتور، بی‌مِر و موتور، و اتصال منطقی آن به همین مدار فرمان.</p>
+
+        </div>
+
+        <div class="teaser-card">
+            <h3><i class="fas fa-forward"></i> <span data-en="Next Part: Power Circuit Design — Contactors &amp; Breakers" data-fa="قسمت بعد: طراحی مدار قدرت — کنتاکتورها و کلیدها">قسمت بعد: طراحی مدار قدرت — کنتاکتورها و کلیدها</span></h3>
+            <p data-en="Tomorrow we lay out the power circuit: circuit breaker Q1, main contacts of the contactor, the overload relay and motor M1 — and tie it logically to today's start-stop control circuit." data-fa="در قسمت بعد، مدار قدرت را می‌چینیم: کلید اتوماتیک Q1، کنتاکت‌های اصلی کنتاکتور، بی‌مِر و موتور M1 — و آن را منطقاً به مدار فرمان استارت-استاپ امروز وصل می‌کنیم.">در قسمت بعد، مدار قدرت را می‌چینیم: کلید اتوماتیک Q1، کنتاکت‌های اصلی کنتاکتور، بی‌مِر و موتور M1 — و آن را منطقاً به مدار فرمان استارت-استاپ امروز وصل می‌کنیم.</p>
+            <p class="tomorrow" data-en="📅 See you tomorrow!" data-fa="📅 فردا منتظرتان هستیم!">📅 فردا منتظرتان هستیم!</p>
+        </div>
+        <div class="pager">
+            <a href="eplan-part02.html"><i class="fas fa-arrow-right" style="transform:rotate(180deg)"></i> <span data-en="Part 2: New Project &amp; Initial Setup" data-fa="قسمت ۲: پروژه جدید و تنظیمات اولیه">قسمت ۲: پروژه جدید و تنظیمات اولیه</span></a>
+            <span class="locked"><span data-en="Part 4: Power Circuit Design — tomorrow" data-fa="قسمت ۴: طراحی مدار قدرت — فردا">قسمت ۴: طراحی مدار قدرت — فردا</span> <i class="fas fa-lock"></i></span>
+        </div>
+
+<footer class="footer">
+    <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
+<p><span data-en="Designed by Mohsen Keramati Layegh" data-fa="طراح: محسن کرامتی لایق">Designed by Mohsen Keramati Layegh</span> | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+</footer>
+</main>
+<script>
+
+const PAGE_TITLES = { en: 'Control Circuit Design — Symbols &amp; Devices | Part 3 of 10', fa: 'طراحی مدار فرمان با EPLAN - نمادها و تجهیزات | قسمت ۳ از ۱۰' };
+const META_DESC = { en: 'Part 3 of the zero-to-hero EPLAN series: IEC 60617 symbols, IEC 81346 device tags, drawing the classic start-stop control circuit with self-holding, cross-references and project checks.', fa: 'قسمت سوم سری آموزش صفر تا صد EPLAN: نمادهای استاندارد IEC 60617، شناسه‌گذاری تجهیزات بر اساس IEC 81346، کشیدن اولین مدار فرمان استارت-استاپ با حفظ، کراس‌ریفرنس و بررسی صحت پروژه.' };
+
+let currentLang = localStorage.getItem('karatech-lang') || 'en';
+
+function updateStaticTexts() {
+    document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${currentLang}`);
+    });
+    const backIcon = document.querySelector('#backBtn i');
+    const treeArrows = document.querySelectorAll('.tree-link .arrow');
+    if(currentLang === 'fa') {
+        if(backIcon) backIcon.style.transform = 'rotate(180deg)';
+        treeArrows.forEach(arr => arr.style.transform = 'rotate(180deg)');
+    } else {
+        if(backIcon) backIcon.style.transform = 'rotate(0deg)';
+        treeArrows.forEach(arr => arr.style.transform = 'rotate(0deg)');
+    }
+}
+
+function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('karatech-lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('rtl', lang === 'fa');
+    document.title = PAGE_TITLES[lang];
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META_DESC[lang]);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    updateStaticTexts();
+    updateDateTime();
+}
+
+function updateDateTime() {
+    const now = new Date();
+    const timeOpts = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+    const dateOpts = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('timeDisplay').textContent = now.toLocaleTimeString(currentLang === 'fa' ? 'fa-IR' : 'en-GB', timeOpts);
+    document.getElementById('dateDisplay').textContent = now.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', dateOpts);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+setLang(currentLang);
+setInterval(updateDateTime, 1000);
+</script>
+</body>
+</html>
