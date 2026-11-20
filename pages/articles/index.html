@@ -311,20 +311,13 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
                     <span class="part-no" data-en="03" data-fa="۰۳">03</span>
                     <span data-en="Control Circuit Design — Symbols &amp; Devices" data-fa="طراحی مدار فرمان با EPLAN — نمادها و تجهیزات">Control Circuit Design — Symbols &amp; Devices</span>
                     <span class="b-new">NEW</span>
-                    <span class="row-date" data-en="Nov 20, 2026" data-fa="۱۴۰۵/۰۸/۲۹">Nov 20, 2026</span>
+                    <span class="row-date" data-en="Nov 17, 2026" data-fa="۱۴۰۵/۰۸/۲۶">Nov 17, 2026</span>
                     <i class="fas fa-arrow-right arrow"></i>
                 </a></li>
                 <li><div class="tree-link locked">
                     <i class="fas fa-circle bullet"></i>
-                    <span class="part-no" data-en="04" data-fa="۰۴">04</span>
-                    <span data-en="Power Circuit Design — Contactors &amp; Breakers" data-fa="طراحی مدار قدرت — کنتاکتورها و کلیدها">Power Circuit Design — Contactors &amp; Breakers</span>
-                    <span class="b-tomorrow" data-en="Tomorrow" data-fa="فردا">Tomorrow</span>
-                    <span class="row-date" data-en="Nov 21, 2026" data-fa="۱۴۰۵/۰۸/۳۰">Nov 21, 2026</span>
-                </div></li>
-                <li><div class="tree-link locked">
-                    <i class="fas fa-circle bullet"></i>
-                    <span class="part-no" data-en="05–10" data-fa="۰۵–۱۰">05–10</span>
-                    <span data-en="Parts &amp; macros, BOM, real panel project, AutoCAD export, troubleshooting, pro tips" data-fa="قطعات و ماکروها، BOM، پروژه واقعی تابلو، ارتباط با AutoCAD، عیب‌یابی، نکات حرفه‌ای">Parts &amp; macros, BOM, real panel project, AutoCAD export, troubleshooting, pro tips</span>
+                    <span class="part-no" data-en="04–10" data-fa="۰۴–۱۰">04–10</span>
+                    <span data-en="Power circuits, parts &amp; macros, BOM, real panel project, AutoCAD export, troubleshooting, pro tips" data-fa="مدار قدرت، قطعات و ماکروها، BOM، پروژه واقعی تابلو، ارتباط با AutoCAD، عیب‌یابی، نکات حرفه‌ای">Power circuits, parts &amp; macros, BOM, real panel project, AutoCAD export, troubleshooting, pro tips</span>
                     <span class="b-soon" data-en="Soon" data-fa="به‌زودی">Soon</span>
                 </div></li>
             </ul>
@@ -346,7 +339,7 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-<p><span data-en="Designed by Mohsen Keramati Layegh" data-fa="طراح: محسن کرامتی لایق">Designed by Mohsen Keramati Layegh</span> | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> <span data-en="Mohsen Keramati Layegh" data-fa="محسن کرامتی لایق">Mohsen Keramati Layegh</span> | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
 </footer>
 </main>
 <script>
@@ -370,8 +363,6 @@ function updateStaticTexts() {
 function setLang(lang) {
     currentLang = lang;
     localStorage.setItem('karatech-lang', lang);
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
     document.body.classList.toggle('rtl', lang === 'fa');
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     updateStaticTexts();
