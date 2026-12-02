@@ -339,6 +339,36 @@ body::after {
 @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px, 50px) scale(1.1); } }
 @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px, -30px) scale(1.2); } }
 </style>
+<style id="mobile-fix-2026-12">
+/* ==== KARATECH mobile-fix 2026-12 ==== */
+html { overflow-x: hidden; }
+body { overflow-x: hidden; }
+.main-content { overflow-x: clip; }
+img, svg, video, canvas { max-width: 100%; height: auto; }
+pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 768px) {
+    .header { padding: 10px 14px; }
+    .header-left { flex-wrap: wrap; row-gap: 6px; min-width: 0; max-width: 100%; }
+    .header-actions { flex-wrap: wrap; gap: 8px; }
+    .brand { font-size: 1.15rem; }
+    body.rtl .brand { font-size: 1.3rem; }
+    .brand-logo { height: 26px; }
+    .breadcrumb { flex-wrap: wrap; row-gap: 2px; width: 100%; font-size: 0.75rem; }
+    body.rtl .breadcrumb { font-size: 0.85rem; }
+    .back-btn, .lang-btn { padding: 6px 12px; font-size: 0.78rem; }
+    .page-title { font-size: 1.6rem; }
+    body.rtl .page-title { font-size: 1.9rem; }
+    .page-icon { font-size: 2.2rem; }
+    .article-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .formula-link { font-size: 0.88rem; padding: 12px 14px; overflow-wrap: anywhere; }
+    .inline-code, .card-text, .card-sub, .tip-box, .warning-box, .tree-link, .teaser-card p { overflow-wrap: anywhere; }
+    .meta-chips { gap: 8px; }
+    /* decorative aurora blobs: shrink + center so they never extend the layout */
+    .aurora-1, .aurora-2 { width: min(85vw, 340px); height: min(85vw, 340px); left: 50%; right: auto; animation: none; }
+    .aurora-1 { top: -60px; transform: translateX(-50%); }
+    .aurora-2 { bottom: -60px; transform: translateX(-50%); }
+}
+</style>
 </head>
 <body>
 <div class="aurora aurora-1"></div>
