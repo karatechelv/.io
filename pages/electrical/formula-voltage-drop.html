@@ -10,6 +10,9 @@
     <meta property="og:description" content="Three-phase and single-phase drop formulas, typical limits and a worked cable check.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/formula-voltage-drop.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Three-phase and single-phase drop formulas, typical lim
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Voltage Drop Formulas" data-fa="فرمول‌های افت ولتاژ">Voltage Drop Formulas</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Three-phase and single-phase drop formulas, typical lim
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Formulas and limits" data-fa="فرمول‌ها و حدود">Formulas and limits</span></h2><p class="card-text" data-en="Voltage drop eats equipment tolerance. Common design limits are about 3% for lighting branch circuits and 5% from the source to the final load — always confirm the applicable national code." data-fa="افت ولتاژ تلرانس تجهیزات را می‌خورد. حدود رایج طراحی حدود ۳ درصد برای روشنایی و ۵ درصد از منبع تا آخرین بار است — همیشه کد ملی پروژه را تأیید کنید.">Voltage drop eats equipment tolerance. Common design limits are about 3% for lighting branch circuits and 5% from the source to the final load — always confirm the applicable national code.</p><div class="formula-link">ΔU% = (√3 · I · L · (R·cosφ + X·sinφ)) / U × 100    (3-phase)</div><div class="formula-link">ΔU% = (2 · I · L · (R·cosφ + X·sinφ)) / V × 100      (1-phase)</div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-gauge-high"></i> <span data-en="Worked example" data-fa="مثال محاسباتی">Worked example</span></h2><p class="card-text" data-en="Copper 4 mm² (R ≈ 4.6 Ω/km typical), L = 30 m, I = 20 A, cosφ = 0.85, U = 400 V: the factor R·cosφ + X·sinφ ≈ 3.95 Ω/km, so ΔU ≈ 4.1 V ≈ 1.0% — acceptable." data-fa="مس ۴ میلی‌متر مربع (R ≈ ۴٫۶ اهم/کیلومتر متعارف)، L = ۳۰ متر، I = ۲۰ آمپر، cosφ = ۰٫۸۵ و U = ۴۰۰ ولت: ضریب R·cosφ+X·sinφ ≈ ۳٫۹۵ اهم/کیلومتر، پس ΔU ≈ ۴٫۱ ولت ≈ ۱٫۰ درصد — قابل قبول.">Copper 4 mm² (R ≈ 4.6 Ω/km typical), L = 30 m, I = 20 A, cosφ = 0.85, U = 400 V: the factor R·cosφ + X·sinφ ≈ 3.95 Ω/km, so ΔU ≈ 4.1 V ≈ 1.0% — acceptable.</p><ul class="dot-list"><li data-en="Long runs with motor starting: repeat the check at the starting current, not only the running current." data-fa="خطوط طولانی با استارت موتور: محاسبه را در جریان استارت تکرار کنید نه فقط جریان دائم.">Long runs with motor starting: repeat the check at the starting current, not only the running current.</li><li data-en="L is one-way length in km; the formula accounts for the return path." data-fa="L طول یک‌طرفه بر حسب کیلومتر است؛ فرمول مسیر برگشت را در نظر می‌گیرد.">L is one-way length in km; the formula accounts for the return path.</li><li data-en="For large sections the reactance term X (≈ 0.08 Ω/km typical for LV cables) starts to dominate." data-fa="در مقاطع بزرگ، جمله راکتانس X (حدود ۰٫۰۸ اهم/کیلومتر در فشار ضعیف) غالب می‌شود.">For large sections the reactance term X (≈ 0.08 Ω/km typical for LV cables) starts to dominate.</li></ul><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Fix an excessive drop by raising the cross-section or shortening the route — not by upsizing the breaker." data-fa="برای افت زیاد، مقطع را بزرگ کنید یا مسیر را کوتاه — نه اینکه بریکر را بزرگ‌تر کنید.">Fix an excessive drop by raising the cross-section or shortening the route — not by upsizing the breaker.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="formula-power.html"><i class="fas fa-circle bullet"></i><span data-en="Power Formulas" data-fa="فرمول‌های توان">Power Formulas</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../tools/cable-size.html"><i class="fas fa-circle bullet"></i><span data-en="Cable Size Tool" data-fa="ابزار انتخاب کابل">Cable Size Tool</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../tools/voltage-drop.html"><i class="fas fa-circle bullet"></i><span data-en="Voltage Drop Tool" data-fa="ابزار افت ولتاژ">Voltage Drop Tool</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

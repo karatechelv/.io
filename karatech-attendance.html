@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KARATECH ELV — سیستم حضور و غیاب</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<link rel="canonical" href="https://karatechelv.ir/karatech-attendance.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -74,6 +78,8 @@ tr.off td.dcell{color:var(--bad)}
 .dpbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .dpreq{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 footer.note{color:var(--mut);font-size:.75em;text-align:center;padding:14px 0}
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
 </style>
 </head>
 <body>
@@ -146,7 +152,7 @@ function shell(u){var team=teamOf(u);
  if(u.admin||team.length)tabs=tabs.concat([['today','📊 وضعیت امروز'],['reqs','✅ درخواست‌ها']]);
  if(u.admin)tabs=tabs.concat([['people','👥 پرسنل'],['set','⚙ تنظیمات']]);
  var nav=tabs.map(function(t){return '<button class="tab'+(tab===t[0]?' on':'')+'" onclick="switchTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('');
- return '<div class="wrap"><header class="top"><div><div class="brand">KARATECH <span>ELV</span></div><div class="sub">سیستم حضور و غیاب — نسخه ۲</div></div>'+
+ return '<div class="wrap"><header class="top"><div><div class="brand"><img class="brand-logo" src="assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></div><div class="sub">سیستم حضور و غیاب — نسخه ۲</div></div>'+
  '<div class="me"><span>'+esc(u.name)+' ('+(u.admin?'مدیر کل':(team.length?'مدیر تیم':'کارمند'))+')</span><button class="btn ghost sm" onclick="logout()">خروج</button></div></header>'+
  '<nav class="tabs">'+nav+'</nav>'}
 function vTab(u){switch(tab){

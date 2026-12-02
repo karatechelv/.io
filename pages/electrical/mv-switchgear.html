@@ -10,6 +10,9 @@
     <meta property="og:description" content="12/24/36 kV classes, VCB and RMU concepts, interlocks and IEC 62271 ratings.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/mv-switchgear.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: '12/24/36 kV classes, VCB and RMU concepts, interlocks a
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="MV Switchgear" data-fa="تابلوهای فشار متوسط">MV Switchgear</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: '12/24/36 kV classes, VCB and RMU concepts, interlocks a
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Voltage classes and insulation" data-fa="کلاس ولتاژ و عایقی">Voltage classes and insulation</span></h2><p class="card-text" data-en="MV spans 1–36 kV. The insulation level is written as rated voltage / power-frequency withstand / lightning impulse — values from IEC 62271-1." data-fa="فشار متوسط بازه ۱ تا ۳۶ کیلوولت است. سطح عایقی به صورت ولتاژ نامی / ولتاژ تحمل فرکانس قدرت / ولتاژ ضربه آذرخش نوشته می‌شود — مقادیر طبق IEC 62271-1.">MV spans 1–36 kV. The insulation level is written as rated voltage / power-frequency withstand / lightning impulse — values from IEC 62271-1.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Rated kV" data-fa="کیلوولت نامی">Rated kV</th><th data-en="PF withstand" data-fa="تحمل فرکانس قدرت">PF withstand</th><th data-en="Impulse withstand" data-fa="تحمل ضربه">Impulse withstand</th></tr></thead><tbody><tr><td>12 kV</td><td>28 kV</td><td>75 kV</td></tr><tr><td>24 kV</td><td>50 kV</td><td>125 kV</td></tr><tr><td>36 kV</td><td>70 kV</td><td>170 kV</td></tr></tbody></table></div><ul class="dot-list"><li data-en="Breaking technologies: vacuum interrupters (VCB) dominate new boards; SF6 remains in compact RMUs." data-fa="فناوری قطع: اینتراپتور خلأ (VCB) در تابلوهای جدید غالب است؛ SF6 در RMUهای فشرده باقی مانده است.">Breaking technologies: vacuum interrupters (VCB) dominate new boards; SF6 remains in compact RMUs.</li><li data-en="Short-time ratings of 20–31.5 kA / 3 s are common for distribution boards." data-fa="رتبه‌های جریان کوتاه‌مدت ۲۰ تا ۳۱٫۵ کیلوآمپر در ۳ ثانیه برای تابلوهای توزیع رایج است.">Short-time ratings of 20–31.5 kA / 3 s are common for distribution boards.</li><li data-en="Fixed or withdrawable? Withdrawable allows CB maintenance without de-energising the busbar — at a higher cost." data-fa="ثابت یا کشویی؟ کشویی امکان سرویس بریکر بدون برق‌دار بودن باس‌بار را می‌دهد — با هزینه بیشتر.">Fixed or withdrawable? Withdrawable allows CB maintenance without de-energising the busbar — at a higher cost.</li><li data-en="Internal-arc classification (IAC) such as AFLR 25 kA / 1 s protects operators; demand the test report." data-fa="کلاسification آرک داخلی (IAC) مانند AFLR ۲۵ کیلوآمپر/۱ ثانیه از اپراتور محافظت می‌کند؛ گزارش تست آن را مطالبه کنید.">Internal-arc classification (IAC) such as AFLR 25 kA / 1 s protects operators; demand the test report.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-lock"></i> <span data-en="Safety interlocks" data-fa="اینترلاک‌های ایمنی">Safety interlocks</span></h2><p class="card-text" data-en="MV cubicles must prevent closing to earth, earthing a live bus, or opening a withdrawable CB under load. Mechanical keys, position contacts and voltage-presence indicators build this chain." data-fa="سلول‌های فشار متوسط باید از وصل روی زمین، زمین‌کردن باس‌بار برق‌دار و بیرون‌کشیدن بریکر زیر بار جلوگیری کنند. کلیدهای مکانیکی، کنتاکت‌های وضعیت و نشانگر وجود ولتاژ این زنجیره را می‌سازند.">MV cubicles must prevent closing to earth, earthing a live bus, or opening a withdrawable CB under load. Mechanical keys, position contacts and voltage-presence indicators build this chain.</p><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="In Iranian distribution networks 20 kV and 33 kV are the common incoming levels — match the utility connection study." data-fa="در شبکه توزیع ایران، ورودی‌های ۲۰ و ۳۳ کیلوولت رایج‌اند — با مطالعه اتصال به شبکه شرکت برق تطبیق دهید.">In Iranian distribution networks 20 kV and 33 kV are the common incoming levels — match the utility connection study.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="power-transformers.html"><i class="fas fa-circle bullet"></i><span data-en="Power Transformers" data-fa="ترانس‌های قدرت">Power Transformers</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="protection.html"><i class="fas fa-circle bullet"></i><span data-en="Protection &amp; Relays" data-fa="حفاظت و رله‌ها">Protection &amp; Relays</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../workflow/panel.html"><i class="fas fa-circle bullet"></i><span data-en="Panel Workflow" data-fa="گردش کار تابلو">Panel Workflow</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

@@ -10,6 +10,9 @@
     <meta property="og:description" content="ANSI coordination, C84.1 voltage ranges, NEMA device standards and UL 508A for control panels.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/design/ansi-standards.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'ANSI coordination, C84.1 voltage ranges, NEMA device st
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Design" data-fa="طراحی">Design</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="ANSI & NEMA" data-fa="ANSI و NEMA">ANSI & NEMA</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'ANSI coordination, C84.1 voltage ranges, NEMA device st
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="What ANSI does" data-fa="کار ANSI چیست">What ANSI does</span></h2><p class="card-text" data-en="ANSI coordinates US standards and assigns the designations industry uses. In electrical work you meet it through ANSI/IEEE device codes (50/51/87…) and voltage practice." data-fa="ANSI استانداردهای آمریکا را هماهنگ می‌کند و نام‌گذاری‌های صنعت را تعیین می‌دهد. در کار برق با آن از طریق کدهای دستگاه ANSI/IEEE و رویه ولتاژ آشنا می‌شوید.">ANSI coordinates US standards and assigns the designations industry uses. In electrical work you meet it through ANSI/IEEE device codes (50/51/87…) and voltage practice.</p><ul class="dot-list"><li data-en="ANSI C84.1 defines service and utilisation voltage ranges (Range A service ±5% typical)." data-fa="ANSI C84.1 بازه‌های ولتاژ سرویس و مصرف را تعریف می‌کند (سرویس Range A معمولاً ±۵٪).">ANSI C84.1 defines service and utilisation voltage ranges (Range A service ±5% typical).</li><li data-en="NEMA builds device and enclosure standards on the ANSI framework (motor starters, enclosure types)." data-fa="NEMA استانداردهای دستگاه و enclosure را روی چارچوب ANSI می‌سازد (استارتور موتور، انواع enclosure).">NEMA builds device and enclosure standards on the ANSI framework (motor starters, enclosure types).</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-clipboard-check"></i> <span data-en="UL 508A panels" data-fa="تابلوهای UL 508A">UL 508A panels</span></h2><p class="card-text" data-en="UL 508A is the US construction standard for industrial control panels: component listing, wiring rules, marking and a UL follow-up audit of the panel shop." data-fa="UL 508A استاندارد ساخت آمریکایی تابلوهای کنترل صناعتی است: لیست‌بودن قطعات، قواعد سیم‌کشی، برچسب‌گذاری و ممیزی پیوسته UL از کارگاه سازنده.">UL 508A is the US construction standard for industrial control panels: component listing, wiring rules, marking and a UL follow-up audit of the panel shop.</p><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="For US-bound orders, contract the UL 508A shop licence and label cost up front — it changes component selection." data-fa="برای سفارش‌های مقصد آمریکا، لیسانس کارگاه و هزینه لیبل UL 508A را از ابتدا در قرارداد ببینید — انتخاب قطعات را تغییر می‌دهد.">For US-bound orders, contract the UL 508A shop licence and label cost up front — it changes component selection.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="nec-standards.html"><i class="fas fa-circle bullet"></i><span data-en="NEC / NFPA 70" data-fa="NEC / NFPA 70">NEC / NFPA 70</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="ieee-standards.html"><i class="fas fa-circle bullet"></i><span data-en="IEEE Standards" data-fa="استانداردهای IEEE">IEEE Standards</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../tools/index.html"><i class="fas fa-circle bullet"></i><span data-en="Engineering Tools" data-fa="ابزارهای مهندسی">Engineering Tools</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

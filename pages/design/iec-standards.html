@@ -10,6 +10,9 @@
     <meta property="og:description" content="The international electrotechnical baseline every panel and ELV design starts from.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/design/iec-standards.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'The international electrotechnical baseline every panel
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Design" data-fa="طراحی">Design</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="IEC Standards" data-fa="استانداردهای IEC">IEC Standards</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'The international electrotechnical baseline every panel
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Role in design" data-fa="نقش در طراحی">Role in design</span></h2><p class="card-text" data-en="IEC documents define the safe envelope of a design: voltages, clearances, ratings, tests. A designer cites them clause-by-clause in the drawing set and datasheets." data-fa="اسناد IEC محدوده ایمن طراحی را تعریف می‌کنند: ولتاژها، فاصله‌ها، رتبه‌ها و تست‌ها. طراح به‌تفصیل بند در نقشه‌ها و دیتاشیت‌ها به آن ارجاع می‌دهد.">IEC documents define the safe envelope of a design: voltages, clearances, ratings, tests. A designer cites them clause-by-clause in the drawing set and datasheets.</p><ul class="dot-list"><li data-en="60364 for installation rules, 61439 for the assembly itself, 60947 for the devices inside it." data-fa="60364 برای قواعد نصب، 61439 برای خود تابلو و 60947 برای تجهیزات درون آن.">60364 for installation rules, 61439 for the assembly itself, 60947 for the devices inside it.</li><li data-en="EN harmonised editions carry the same technical content for CE work." data-fa="ویرایش‌های هماهنگ EN همان محتوای فنی را برای کارهای CE دارند.">EN harmonised editions carry the same technical content for CE work.</li><li data-en="Editions change clause numbers — always pin the edition in the specification." data-fa="ویرایش‌ها شماره بند را تغییر می‌دهند — ویرایش را در مشخصات فنی قفل کنید.">Editions change clause numbers — always pin the edition in the specification.</li></ul><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Full electrical deep-dives live in the Electrical section; this page is the designer shortcut." data-fa="تحلیل‌های کامل برق در بخش برق سایت است؛ این صفحه میان‌بر طراح است.">Full electrical deep-dives live in the Electrical section; this page is the designer shortcut.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="nec-standards.html"><i class="fas fa-circle bullet"></i><span data-en="NEC (NFPA 70)" data-fa="NEC (NFPA 70)">NEC (NFPA 70)</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="ieee-standards.html"><i class="fas fa-circle bullet"></i><span data-en="IEEE Standards" data-fa="استانداردهای IEEE">IEEE Standards</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../electrical/standards-iec.html"><i class="fas fa-circle bullet"></i><span data-en="IEC Deep-Dive" data-fa="مطالعه کامل IEC">IEC Deep-Dive</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

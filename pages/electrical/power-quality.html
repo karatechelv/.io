@@ -10,6 +10,9 @@
     <meta property="og:description" content="Harmonics, THD limits of IEEE 519, detuned filters and measurement per IEC 61000-4-30.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/power-quality.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Harmonics, THD limits of IEEE 519, detuned filters and 
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Power Quality" data-fa="کیفیت توان">Power Quality</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Harmonics, THD limits of IEEE 519, detuned filters and 
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Phenomena and sources" data-fa="پدیده‌ها و منابع">Phenomena and sources</span></h2><p class="card-text" data-en="Non-linear loads — VFDs, UPS rectifiers, LED drivers — inject harmonic currents that distort the voltage and heat up neutral conductors and transformers." data-fa="بارهای غیرخطی — اینورترها، یکسوسازهای UPS و درایورهای LED — جریان هارمونیکی تزریق می‌کنند که ولتاژ را دفرمه و هادی نول و ترانس‌ها را گرم می‌کند.">Non-linear loads — VFDs, UPS rectifiers, LED drivers — inject harmonic currents that distort the voltage and heat up neutral conductors and transformers.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Phenomenon" data-fa="پدیده">Phenomenon</th><th data-en="Symptom" data-fa="نشانه">Symptom</th><th data-en="Typical solution" data-fa="راه‌حل متعارف">Typical solution</th></tr></thead><tbody><tr><td>Harmonics</td><td>Transformer/neutral heating, capacitor fuse blowing</td><td>Detuned or tuned filters, active filters</td></tr><tr><td>Voltage sags</td><td>Contactor drops, drive undervoltage trips</td><td>Ride-through settings, dynamic support</td></tr><tr><td>Unbalance</td><td>Motor heating, negative-sequence trips</td><td>Load redistribution, phase balancing</td></tr><tr><td>Poor power factor</td><td>Utility penalties, extra losses</td><td>PFC banks with reactors</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-magnifying-glass-chart"></i> <span data-en="Limits and measurement" data-fa="حدود و اندازه‌گیری">Limits and measurement</span></h2><ul class="dot-list"><li data-en="IEEE 519 commonly guides bus THDv to about 5% at LV/MV PCC levels (individual harmonics about 3%)." data-fa="استاندارد IEEE 519 حدود THD ولتاژ باس‌بار را در نقطه اتصال حدود ۵ درصد (هارمونیک‌های تکی حدود ۳ درصد) راهنمایی می‌کند.">IEEE 519 commonly guides bus THDv to about 5% at LV/MV PCC levels (individual harmonics about 3%).</li><li data-en="A 7% detuning reactor shifts the capacitor resonance to about 189 Hz, safely below the 5th harmonic." data-fa="راکتور دیتیون ۷ درصد رزونانس بانک خازنی را به حدود ۱۸۹ هرتز می‌برد که زیر هارمونیک پنجم است.">A 7% detuning reactor shifts the capacitor resonance to about 189 Hz, safely below the 5th harmonic.</li><li data-en="Measure per IEC 61000-4-30 (Class A instruments give comparable results) before and after any mitigation." data-fa="اندازه‌گیری طبق IEC 61000-4-30 (دستگاه‌های کلاس A نتایج قابل مقایسه می‌دهند) قبل و بعد از هر اقدام.">Measure per IEC 61000-4-30 (Class A instruments give comparable results) before and after any mitigation.</li><li data-en="Watch capacitor banks: harmonics plus PFC without reactors is the classic resonance failure." data-fa="بانک خازنی را جدی بگیرید: هارمونیک به‌علاوه PFC بدون راکتور همان سناریوی کلاسیک رزونانس است.">Watch capacitor banks: harmonics plus PFC without reactors is the classic resonance failure.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="formula-power.html"><i class="fas fa-circle bullet"></i><span data-en="Power Formulas" data-fa="فرمول‌های توان">Power Formulas</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="power-transformers.html"><i class="fas fa-circle bullet"></i><span data-en="Power Transformers" data-fa="ترانس‌های قدرت">Power Transformers</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../programming/vfd-calculations.html"><i class="fas fa-circle bullet"></i><span data-en="VFD Calculations" data-fa="محاسبات VFD">VFD Calculations</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

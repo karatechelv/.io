@@ -10,6 +10,9 @@
     <meta property="og:description" content="Single-phase and three-phase power relations with a worked example and kW/HP table.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/formula-power.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Single-phase and three-phase power relations with a wor
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Power Formulas" data-fa="فرمول‌های توان">Power Formulas</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Single-phase and three-phase power relations with a wor
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Core relations" data-fa="روابط اصلی">Core relations</span></h2><p class="card-text" data-en="Real power P (kW) does the work, apparent power S (kVA) sizes cables and transformers, and reactive power Q (kvar) only travels the network." data-fa="توان حقیقی P (کیلووات) کار مفید انجام می‌دهد، توان ظاهری S (کیلوولت‌آمپر) ملاک انتخاب کابل و ترانس است و توان راکتیو Q (کیلووار) فقط در شبکه جابه‌جا می‌شود.">Real power P (kW) does the work, apparent power S (kVA) sizes cables and transformers, and reactive power Q (kvar) only travels the network.</p><div class="formula-link">P = V · I · cosφ        (single phase)</div><div class="formula-link">P = √3 · U · I · cosφ   (three phase)</div><div class="formula-link">S = √3 · U · I          (three phase)</div><div class="formula-link">Q = √( S² − P² )</div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-gauge-high"></i> <span data-en="Worked example" data-fa="مثال محاسباتی">Worked example</span></h2><p class="card-text" data-en="A feeder carries 50 A at 400 V three-phase with cosφ = 0.85. Then S = 1.732 × 400 × 50 = 34.6 kVA and P = 34.6 × 0.85 ≈ 29.4 kW." data-fa="فیدری ۵۰ آمپر در ۴۰۰ ولت سه‌فاز با cosφ=۰٫۸۵ حمل می‌کند. در این صورت S = ۱٫۷۳۲ × ۴۰۰ × ۵۰ = ۳۴٫۶ کیلوولت‌آمپر و P = ۳۴٫۶ × ۰٫۸۵ ≈ ۲۹٫۴ کیلووات.">A feeder carries 50 A at 400 V three-phase with cosφ = 0.85. Then S = 1.732 × 400 × 50 = 34.6 kVA and P = 34.6 × 0.85 ≈ 29.4 kW.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Quantity" data-fa="کمیت">Quantity</th><th data-en="Symbol" data-fa="نماد">Symbol</th><th data-en="Unit" data-fa="واحد">Unit</th></tr></thead><tbody><tr><td>Real power</td><td>P</td><td>kW</td></tr><tr><td>Apparent power</td><td>S</td><td>kVA</td></tr><tr><td>Reactive power</td><td>Q</td><td>kvar</td></tr><tr><td>1 HP</td><td>—</td><td>746 W</td></tr><tr><td>cosφ (power factor)</td><td>λ</td><td>0–1</td></tr></tbody></table></div><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Check S, not only P: a 30 kW load at cosφ 0.7 needs 43 kVA of cable and transformer capacity." data-fa="به S هم نگاه کنید نه فقط P: بار ۳۰ کیلوواتی با cosφ=۰٫۷ به ۴۳ کیلوولت‌آمپر ظرفیت کابل و ترانس نیاز دارد.">Check S, not only P: a 30 kW load at cosφ 0.7 needs 43 kVA of cable and transformer capacity.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="formula-voltage-drop.html"><i class="fas fa-circle bullet"></i><span data-en="Voltage Drop Formulas" data-fa="فرمول‌های افت ولتاژ">Voltage Drop Formulas</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="power-transformers.html"><i class="fas fa-circle bullet"></i><span data-en="Power Transformers" data-fa="ترانس‌های قدرت">Power Transformers</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../tools/power-factor.html"><i class="fas fa-circle bullet"></i><span data-en="Power Factor Tool" data-fa="ابزار ضریب توان">Power Factor Tool</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

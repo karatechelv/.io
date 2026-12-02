@@ -10,6 +10,9 @@
     <meta property="og:description" content="The Color Books and the standards behind power studies: 141, 241, 399, 519 and 1584.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/design/ieee-standards.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'The Color Books and the standards behind power studies:
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Design" data-fa="طراحی">Design</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="IEEE Standards" data-fa="استانداردهای IEEE">IEEE Standards</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'The Color Books and the standards behind power studies:
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Color books" data-fa="کتاب‌های رنگی">Color books</span></h2><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Standard" data-fa="استاندارد">Standard</th><th data-en="Nickname" data-fa="نام معروف">Nickname</th><th data-en="Subject" data-fa="موضوع">Subject</th></tr></thead><tbody><tr><td>IEEE 141</td><td>Red Book</td><td>Industrial power systems design</td></tr><tr><td>IEEE 241</td><td>Gray Book</td><td>Commercial power systems</td></tr><tr><td>IEEE 399</td><td>Brown Book</td><td>Power system analysis (load flow, short circuit)</td></tr><tr><td>IEEE 519</td><td>—</td><td>Harmonic limits at the PCC</td></tr><tr><td>IEEE 1584</td><td>—</td><td>Arc-flash hazard calculation</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Where designers use them" data-fa="جای استفاده در طراحی">Where designers use them</span></h2><ul class="dot-list"><li data-en="Load-flow and short-circuit studies are structured per IEEE 399 methodology." data-fa="مطالعات پخش بار و اتصال‌کوتاه بر اساس متدولوژی IEEE 399 ساختار می‌گیرند.">Load-flow and short-circuit studies are structured per IEEE 399 methodology.</li><li data-en="Harmonic studies quote IEEE 519 limits at the point of common coupling." data-fa="مطالعات هارمونیک حدود IEEE 519 را در نقطه اتصال مشترک نقل می‌کنند.">Harmonic studies quote IEEE 519 limits at the point of common coupling.</li><li data-en="Arc-flash labels on MV/LV boards follow IEEE 1584 calculations." data-fa="برچسب‌های آرک‌فلش روی تابلوها از محاسبات IEEE 1584 می‌آیند.">Arc-flash labels on MV/LV boards follow IEEE 1584 calculations.</li></ul><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Pair IEEE 519 limits with IEC 61000 measurement practice when the project mixes both worlds." data-fa="وقتی پروژه هر دو دنیا را ترکیب می‌کند، حدود IEEE 519 را با رویه اندازه‌گیری IEC 61000 جفت کنید.">Pair IEEE 519 limits with IEC 61000 measurement practice when the project mixes both worlds.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="iec-standards.html"><i class="fas fa-circle bullet"></i><span data-en="IEC Standards" data-fa="استانداردهای IEC">IEC Standards</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="api-standards.html"><i class="fas fa-circle bullet"></i><span data-en="API Standards" data-fa="استانداردهای API">API Standards</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="design-engine.html"><i class="fas fa-circle bullet"></i><span data-en="Design Engine" data-fa="موتور طراحی">Design Engine</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

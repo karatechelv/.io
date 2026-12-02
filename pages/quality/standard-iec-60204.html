@@ -10,6 +10,9 @@
     <meta property="og:description" content="Electrical equipment of machines: stop categories, emergency stop, bonding and insulation checks used in FAT.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/quality/standard-iec-60204.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Electrical equipment of machines: stop categories, emer
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Quality" data-fa="کیفیت">Quality</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="IEC 60204 (Machinery)" data-fa="استاندارد IEC 60204 (ماشین‌آلات)">IEC 60204 (Machinery)</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Electrical equipment of machines: stop categories, emer
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Scope and stop categories" data-fa="محدوده و دسته‌های توقف">Scope and stop categories</span></h2><p class="card-text" data-en="IEC 60204-1 governs the electrical equipment of machines — exactly the territory of machine control panels. It defines how supplies, stopping and emergency functions must behave." data-fa="IEC 60204-1 تجهیزات برقی ماشین‌آلات را حاکم است — همان قلمرو تابلوهای کنترل ماشین. این استاندارد رفتن تغذیه، توقف و کارکردهای اضطراری را تعریف می‌کند.">IEC 60204-1 governs the electrical equipment of machines — exactly the territory of machine control panels. It defines how supplies, stopping and emergency functions must behave.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Stop category" data-fa="دسته توقف">Stop category</th><th data-en="Behaviour" data-fa="رفتار">Behaviour</th><th data-en="Typical use" data-fa="کاربرد">Typical use</th></tr></thead><tbody><tr><td>Category 0</td><td>Power removed immediately</td><td>Emergency stop on most machines</td></tr><tr><td>Category 1</td><td>Controlled stop, then power off</td><td>Drives with long coast time</td></tr><tr><td>Category 2</td><td>Machine stays powered (standstill)</td><td>Special processes only</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-clipboard-check"></i> <span data-en="Checks in the FAT" data-fa="بررسی‌ها در FAT">Checks in the FAT</span></h2><ul class="dot-list"><li data-en="Insulation resistance: test at 500 V DC, commonly accepted at ≥ 1 MΩ per 60204 practice." data-fa="مقاومت عایقی: تست با ۵۰۰ ولت DC و پذیرش متعارف حداقل ۱ مگااهم طبق رویه 60204.">Insulation resistance: test at 500 V DC, commonly accepted at ≥ 1 MΩ per 60204 practice.</li><li data-en="Protective bonding continuity: tested with a significant current source (60204-1 practice uses ≥ 10 A) and recorded in the report." data-fa="پیوستگی باندینگ حفاظتی: با منبع جریان مناسب (رویه 60204-1 حداقل ۱۰ آمپر) تست و در گزارش ثبت می‌شود.">Protective bonding continuity: tested with a significant current source (60204-1 practice uses ≥ 10 A) and recorded in the report.</li><li data-en="Emergency stop must act even if the PLC fails — hard-wired safety chain, verified during FAT." data-fa="توقف اضطراری باید حتی با خرابی PLC عمل کند — زنجیره ایمنی سخت‌افزاری، تأییدشده در FAT.">Emergency stop must act even if the PLC fails — hard-wired safety chain, verified during FAT.</li><li data-en="Documents: diagrams, ratings list, and instructions must be delivered with the panel." data-fa="مدارک: نقشه‌ها، فهرست رتبه‌ها و دستورالعمل‌ها همراه تابلو تحویل شود.">Documents: diagrams, ratings list, and instructions must be delivered with the panel.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="standard-iec-60947.html"><i class="fas fa-circle bullet"></i><span data-en="IEC 60947 Devices" data-fa="استاندارد تجهیزات IEC 60947">IEC 60947 Devices</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="standard-iec-61439.html"><i class="fas fa-circle bullet"></i><span data-en="IEC 61439 Assemblies" data-fa="استاندارد تابلوها IEC 61439">IEC 61439 Assemblies</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="qc-fat-sat.html"><i class="fas fa-circle bullet"></i><span data-en="FAT &amp; SAT" data-fa="FAT و SAT">FAT &amp; SAT</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

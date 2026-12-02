@@ -10,6 +10,9 @@
     <meta property="og:description" content="TN-S, TT and IT systems, electrode types, resistance targets and bonding practice.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/earthing-grounding.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'TN-S, TT and IT systems, electrode types, resistance ta
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Earthing & Grounding" data-fa="ارتینگ و برق‌گیر">Earthing & Grounding</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'TN-S, TT and IT systems, electrode types, resistance ta
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="System families per IEC 60364" data-fa="خانواده سیستم‌ها طبق IEC 60364">System families per IEC 60364</span></h2><p class="card-text" data-en="The earthing system fixes how the neutral and protective conductors are related, and therefore how a first fault behaves. Choose it per the supply network and the risk of the installation." data-fa="سیستم ارت تعیین می‌کند نول و هادی حفاظتی چگونه به هم مرتبط‌اند و خطای اول چگونه رفتار می‌کند. انتخاب آن بر اساس شبکه تغذیه و میزان خطر تأسیسات انجام می‌شود.">The earthing system fixes how the neutral and protective conductors are related, and therefore how a first fault behaves. Choose it per the supply network and the risk of the installation.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="System" data-fa="سیستم">System</th><th data-en="Neutral &amp; PE" data-fa="نول و PE">Neutral &amp; PE</th><th data-en="Typical application" data-fa="کاربرد رایج">Typical application</th></tr></thead><tbody><tr><td>TN-S</td><td>Separate PE and N throughout</td><td>Industrial panels, buildings with own transformer</td></tr><tr><td>TN-C-S</td><td>Combined then split</td><td>Distribution networks</td></tr><tr><td>TT</td><td>Local earth for exposed parts</td><td>Rural and urban public supplies</td></tr><tr><td>IT</td><td>Isolated or impedance-earthed</td><td>Hospitals, process plants needing continuity</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-screwdriver-wrench"></i> <span data-en="Electrodes and resistance" data-fa="الکترودها و مقاومت">Electrodes and resistance</span></h2><ul class="dot-list"><li data-en="Electrode types: rods, strips, plates, foundation-earth electrodes and ring earths around the building." data-fa="انواع الکترود: میله‌ای، نواری، صفحه‌ای، ارت فونداسیون و ارت حلقه‌ای دور ساختمان.">Electrode types: rods, strips, plates, foundation-earth electrodes and ring earths around the building.</li><li data-en="Resistance depends strongly on soil resistivity; deep rods or chemical treatment help in high-resistivity soil." data-fa="مقاومت به‌شدت به مقاومت‌ویژه خاک وابسته است؛ میله‌های عمیق یا مواد شیمیایی کمک‌کننده‌اند.">Resistance depends strongly on soil resistivity; deep rods or chemical treatment help in high-resistivity soil.</li><li data-en="Typical targets: about 1–5 Ω for a distribution substation earth, lower for lightning and electronic systems — always confirm the project code." data-fa="مقادیر هدف متعارف: حدود ۱ تا ۵ اهم برای ارت پست توزیع، برای برق‌گیر و سیستم‌های الکترونیک پایین‌تر — همیشه با کد پروژه تأیید کنید.">Typical targets: about 1–5 Ω for a distribution substation earth, lower for lightning and electronic systems — always confirm the project code.</li><li data-en="Bond all metalwork (cable trays, panel frames, tanks) into one equipotential system; SPD earth leads must be short and straight." data-fa="تمام اجزای فلزی (نردبان کابل، بدنه تابلو، مخازن) در یک سیستم هم‌پتانسیل بایند می‌شوند؛ سیم ارت SPD باید کوتاه و مستقیم باشد.">Bond all metalwork (cable trays, panel frames, tanks) into one equipotential system; SPD earth leads must be short and straight.</li><li data-en="Verify with a fall-of-potential earth tester and record values in the FAT dossier." data-fa="اندازه‌گیری با دستگاه ارت‌تست (روش افت پتانسیل) و ثبت مقادیر در دفتر FAT.">Verify with a fall-of-potential earth tester and record values in the FAT dossier.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="elv-systems.html"><i class="fas fa-circle bullet"></i><span data-en="ELV Systems" data-fa="سیستم‌های ولتاژ پایین">ELV Systems</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="standards-national.html"><i class="fas fa-circle bullet"></i><span data-en="National Codes" data-fa="کدهای ملی">National Codes</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../quality/qc-fat-sat.html"><i class="fas fa-circle bullet"></i><span data-en="FAT &amp; SAT" data-fa="FAT و SAT">FAT &amp; SAT</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

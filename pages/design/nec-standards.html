@@ -10,6 +10,9 @@
     <meta property="og:description" content="The US National Electrical Code: articles a panel designer meets, and NEMA enclosure types vs IP.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/design/nec-standards.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'The US National Electrical Code: articles a panel desig
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Design" data-fa="طراحی">Design</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="NEC / NFPA 70" data-fa="NEC / NFPA 70">NEC / NFPA 70</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'The US National Electrical Code: articles a panel desig
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Key articles" data-fa="مقالات کلیدی">Key articles</span></h2><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Article" data-fa="مقاله">Article</th><th data-en="Covers" data-fa="دامنه">Covers</th></tr></thead><tbody><tr><td>Art. 110</td><td>General requirements, working clearances</td></tr><tr><td>Art. 250</td><td>Grounding and bonding</td></tr><tr><td>Art. 300</td><td>Wiring methods</td></tr><tr><td>Art. 408</td><td>Switchboards and panelboards</td></tr><tr><td>Art. 430</td><td>Motors, motor circuits and controllers</td></tr></tbody></table></div><ul class="dot-list"><li data-en="NEC is updated on a three-year cycle by NFPA." data-fa="NEC هر سه سال یک‌بار توسط NFPA بازنگری می‌شود.">NEC is updated on a three-year cycle by NFPA.</li><li data-en="Projects with US ownership, export equipment or AHJ inspection typically require NEC compliance." data-fa="پروژه‌های با کارفرمای آمریکایی، تجهیزات صادراتی یا بازرسی AHJ معمولاً انطباق NEC می‌خواهند.">Projects with US ownership, export equipment or AHJ inspection typically require NEC compliance.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-box"></i> <span data-en="NEMA vs IP" data-fa="NEMA در برابر IP">NEMA vs IP</span></h2><p class="card-text" data-en="NEC projects use NEMA enclosure types: 1 (indoor), 3R (rain), 4/4X (washdown, stainless), 12 (dust, industrial indoor). They do not map 1:1 to IP codes — state both when both worlds meet." data-fa="پروژه‌های NEC از انواع NEMA استفاده می‌کنند: 1 (داخلی)، 3R (باران)، 4/4X (شست‌وشو، استیل)، 12 (گرد و غبار، صناعتی داخلی). نگاشت یک‌به‌یک با IP ندارند — وقتی هر دو دنیا به هم می‌رسند هر دو را بنویسید.">NEC projects use NEMA enclosure types: 1 (indoor), 3R (rain), 4/4X (washdown, stainless), 12 (dust, industrial indoor). They do not map 1:1 to IP codes — state both when both worlds meet.</p><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="A UL 508A listed industrial control panel is the usual route for US-bound panels." data-fa="برای تابلوهای مقصد آمریکا، تابلوی لیست‌شده UL 508A مسیر متعارف است.">A UL 508A listed industrial control panel is the usual route for US-bound panels.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="ansi-standards.html"><i class="fas fa-circle bullet"></i><span data-en="ANSI &amp; NEMA" data-fa="ANSI و NEMA">ANSI &amp; NEMA</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="iec-standards.html"><i class="fas fa-circle bullet"></i><span data-en="IEC Standards" data-fa="استانداردهای IEC">IEC Standards</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="simulator.html"><i class="fas fa-circle bullet"></i><span data-en="Web Simulator" data-fa="شبیه‌ساز تحت وب">Web Simulator</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

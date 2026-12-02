@@ -10,6 +10,9 @@
     <meta property="og:description" content="Distribution transformer ratings, vector groups, LV currents and parallel-operation rules.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/power-transformers.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Distribution transformer ratings, vector groups, LV cur
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Power Transformers" data-fa="ترانس‌های قدرت">Power Transformers</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Distribution transformer ratings, vector groups, LV cur
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Ratings and vector groups" data-fa="رتبه‌ها و گروه برداری">Ratings and vector groups</span></h2><p class="card-text" data-en="Distribution transformers follow IEC 60076. Standard kVA steps are 100, 200, 315, 400, 630, 800, 1000, 1250, 1600, 2000 and 2500; Dyn11 is the common vector group for LV distribution." data-fa="ترانس‌های توزیع طبق IEC 60076 هستند. رتبه‌های استاندارد: ۱۰۰، ۲۰۰، ۳۱۵، ۴۰۰، ۶۳۰، ۸۰۰، ۱۰۰۰، ۱۲۵۰، ۱۶۰۰، ۲۰۰۰ و ۲۵۰۰ کیلوولت‌آمپر؛ گروه برداری رایج توزیع Dyn11 است.">Distribution transformers follow IEC 60076. Standard kVA steps are 100, 200, 315, 400, 630, 800, 1000, 1250, 1600, 2000 and 2500; Dyn11 is the common vector group for LV distribution.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Rated kVA" data-fa="رتبه (kVA)">Rated kVA</th><th data-en="LV current at 400 V" data-fa="جریان LV در ۴۰۰ ولت">LV current at 400 V</th><th data-en="Typical use" data-fa="کاربرد">Typical use</th></tr></thead><tbody><tr><td>630</td><td>≈ 909 A</td><td>Small industrial feed</td></tr><tr><td>1000</td><td>≈ 1443 A</td><td>Mid-size plant incomer</td></tr><tr><td>1600</td><td>≈ 2310 A</td><td>Large workshop or building complex</td></tr><tr><td>2000</td><td>≈ 2887 A</td><td>Substation with dual feed</td></tr></tbody></table></div><ul class="dot-list"><li data-en="Cooling: ONAN (oil natural) and ONAF (fans added); cast-resin dry types suit indoor fire-sensitive sites." data-fa="خنک‌کاری: ONAN (روغنی طبیعی) و ONAF (با فن)؛ ترانس‌های خشک رزینی برای مکان‌های داخلی حساس به آتش مناسب‌اند.">Cooling: ONAN (oil natural) and ONAF (fans added); cast-resin dry types suit indoor fire-sensitive sites.</li><li data-en="Off-circuit taps of ±2 × 2.5% are typical; on-load tap changers appear where the MV grid varies." data-fa="تپ‌های بی‌بار ±۲×۲٫۵٪ متعارف است؛ تپ‌چنجر زیربار جایی که شبکه MV متغیر است می‌آید.">Off-circuit taps of ±2 × 2.5% are typical; on-load tap changers appear where the MV grid varies.</li><li data-en="Oil units carry Buchholz and temperature protection; dry units rely on winding temperature sensors." data-fa="ترانس روغنی Buchholz و حفاظت دما دارد؛ خشک‌ها به سنسور دمای سیم‌پیچ تکیه می‌کنند.">Oil units carry Buchholz and temperature protection; dry units rely on winding temperature sensors.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-arrows-rotate"></i> <span data-en="Parallel operation" data-fa="کار موازی">Parallel operation</span></h2><p class="card-text" data-en="Two transformers may run in parallel when vector groups match and their short-circuit impedances are similar — the usual rule keeps impedances within about ±10% of each other." data-fa="دو ترانس وقتی موازی کار می‌کنند که گروه برداری یکسان و امپدانس‌های اتصال‌کوتاه نزدیک باشند — قاعده رایج، امپدانس در بازه حدود ±۱۰ درصد است.">Two transformers may run in parallel when vector groups match and their short-circuit impedances are similar — the usual rule keeps impedances within about ±10% of each other.</p><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Load sharing follows the impedance ratio, not the kVA nameplate — verify both before paralleling." data-fa="تقسیم بار بر اساس نسبت امپدانس است نه پلاک کیلوولت‌آمپر — قبل از موازی‌کردن هر دو را بررسی کنید.">Load sharing follows the impedance ratio, not the kVA nameplate — verify both before paralleling.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="mv-switchgear.html"><i class="fas fa-circle bullet"></i><span data-en="MV Switchgear" data-fa="تابلوهای فشار متوسط">MV Switchgear</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="formula-power.html"><i class="fas fa-circle bullet"></i><span data-en="Power Formulas" data-fa="فرمول‌های توان">Power Formulas</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../tools/transformer-sizing.html"><i class="fas fa-circle bullet"></i><span data-en="Transformer Sizing Tool" data-fa="ابزار انتخاب ترانس">Transformer Sizing Tool</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

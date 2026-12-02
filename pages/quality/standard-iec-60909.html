@@ -10,6 +10,9 @@
     <meta property="og:description" content="Prospective short-circuit calculation: voltage factor c, Ik formula and why QC verifies breaker Icu against it.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/quality/standard-iec-60909.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Prospective short-circuit calculation: voltage factor c
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Quality" data-fa="کیفیت">Quality</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="IEC 60909 (Short-Circuit)" data-fa="استاندارد IEC 60909 (اتصال‌کوتاه)">IEC 60909 (Short-Circuit)</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Prospective short-circuit calculation: voltage factor c
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="The calculation" data-fa="محاسبه">The calculation</span></h2><p class="card-text" data-en="IEC 60909 defines a standardised way to compute prospective short-circuit currents. The equivalent voltage source uses a factor c (about 1.05–1.1 depending on the voltage level and tolerance) to catch the worst case." data-fa="IEC 60909 روش استاندارد محاسبه جریان اتصال‌کوتاه احتمالی را تعریف می‌کند. منبع ولتاژ معادل از ضریب c (حدود ۱٫۰۵ تا ۱٫۱ بسته به سطح ولتاژ و تلرانس) برای بدترین حالت استفاده می‌کند.">IEC 60909 defines a standardised way to compute prospective short-circuit currents. The equivalent voltage source uses a factor c (about 1.05–1.1 depending on the voltage level and tolerance) to catch the worst case.</p><div class="formula-link">Ik&quot; = c · Un / (√3 · Zk)        (three phase)</div><ul class="dot-list"><li data-en="Transformer shortcut: Ik ≈ In · 100 / uk% — a 1000 kVA, 6% unit at 400 V gives about 24 kA." data-fa="فرمول میان‌بر ترانس: Ik ≈ In × 100 ÷ uk٪ — ترانس ۱۰۰۰ کیلوولت‌آمپر با ۶٪ در ۴۰۰ ولت حدود ۲۴ کیلوآمپر.">Transformer shortcut: Ik ≈ In · 100 / uk% — a 1000 kVA, 6% unit at 400 V gives about 24 kA.</li><li data-en="Cable and source impedance reduce the value further downstream — compute at each switchboard, not only at the transformer." data-fa="امپدانس کابل و شبکه، مقدار را در پایین‌دست کم می‌کند — در هر تابلو محاسبه شود نه فقط روی ترانس.">Cable and source impedance reduce the value further downstream — compute at each switchboard, not only at the transformer.</li><li data-en="Peak factor κ sizes the making capacity; DC component affects the breaking duty." data-fa="ضریب قله κ توان وصل را تعیین می‌کند؛ مؤلفه DC بر وظیفه قطع اثر می‌گذارد.">Peak factor κ sizes the making capacity; DC component affects the breaking duty.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-clipboard-check"></i> <span data-en="Why QC cares" data-fa="چرا برای QC مهم است">Why QC cares</span></h2><p class="card-text" data-en="Every installed device must have Icu/Ics above the prospective current at its location. QC verifies the coordination table (device Icu vs calculated Ik at each board) during the design and FAT review." data-fa="هر دستگاه نصب‌شده باید Icu/Ics بالاتر از جریان احتمالی محل خود داشته باشد. QC جدول هماهنگی (Icu دستگاه در برابر Ik محاسبه‌شده در هر تابلو) را در بازنگری طراحی و FAT بررسی می‌کند.">Every installed device must have Icu/Ics above the prospective current at its location. QC verifies the coordination table (device Icu vs calculated Ik at each board) during the design and FAT review.</p><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Keep the 60909 study in the quality dossier — inspectors often ask for it right after the drawings." data-fa="مطالعه 60909 را در پرونده کیفیت نگه دارید — بازرسان معمولاً بلافاصله بعد از نقشه‌ها آن را می‌خواهند.">Keep the 60909 study in the quality dossier — inspectors often ask for it right after the drawings.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="standard-iec-60947.html"><i class="fas fa-circle bullet"></i><span data-en="IEC 60947 Devices" data-fa="استاندارد تجهیزات IEC 60947">IEC 60947 Devices</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="standard-iso-9001.html"><i class="fas fa-circle bullet"></i><span data-en="ISO 9001 QMS" data-fa="ISO 9001 سیستم کیفیت">ISO 9001 QMS</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="qc-modules.html"><i class="fas fa-circle bullet"></i><span data-en="QC Modules" data-fa="ماژول‌های کنترل کیفیت">QC Modules</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

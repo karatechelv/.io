@@ -10,6 +10,9 @@
     <meta property="og:description" content="ANSI device codes, selectivity and coordination practice for LV and MV systems.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/protection.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'ANSI device codes, selectivity and coordination practic
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Protection & Relays" data-fa="حفاظت و رله‌ها">Protection & Relays</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'ANSI device codes, selectivity and coordination practic
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Device codes" data-fa="کدهای دستگاه">Device codes</span></h2><p class="card-text" data-en="Protection relays are referenced by ANSI/IEEE device numbers. A feeder typically combines instantaneous and time-delayed overcurrent; motors add thermal and unbalance functions." data-fa="رله‌های حفاظتی با شماره‌های دستگاه ANSI/IEEE شناخته می‌شوند. یک فیدر معمولاً ترکیبی از اتصال‌کوتاه لحظه‌ای و زمان‌دار است؛ موتورها حرارتی و عدم‌تعادل هم می‌گیرند.">Protection relays are referenced by ANSI/IEEE device numbers. A feeder typically combines instantaneous and time-delayed overcurrent; motors add thermal and unbalance functions.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Code" data-fa="کد">Code</th><th data-en="Function" data-fa="کارکرد">Function</th><th data-en="Typical use" data-fa="کاربرد">Typical use</th></tr></thead><tbody><tr><td>50</td><td>Instantaneous overcurrent</td><td>Short-circuit clearing</td></tr><tr><td>51</td><td>Time-delayed overcurrent</td><td>Overload backup</td></tr><tr><td>49</td><td>Thermal image</td><td>Motor and transformer heating</td></tr><tr><td>27 / 59</td><td>Under / over voltage</td><td>Supply supervision</td></tr><tr><td>46</td><td>Negative sequence (unbalance)</td><td>Motor protection</td></tr><tr><td>87</td><td>Differential</td><td>Transformers, busbars, big motors</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Selectivity" data-fa="انتخابی بودن">Selectivity</span></h2><ul class="dot-list"><li data-en="Time grading: each upstream step delays about 0.3–0.5 s over the downstream one (typical practice)." data-fa="پله‌بندی زمانی: هر مرحله بالادست حدود ۰٫۳ تا ۰٫۵ ثانیه نسبت به پایین‌دست تأخیر دارد (رویه متعارف).">Time grading: each upstream step delays about 0.3–0.5 s over the downstream one (typical practice).</li><li data-en="Current grading works where fault levels differ clearly between zones." data-fa="پله‌بندی جریان جایی جواب می‌دهد که سطح خطا در زون‌ها تفاوت روشن داشته باشد.">Current grading works where fault levels differ clearly between zones.</li><li data-en="Zone differential removes grading issues for transformers and busbars — faults clear in one cycle-class time." data-fa="دیفرانسیل زونی مشکل پله‌بندی را برای ترانس و باس‌بار حذف می‌کند — خطا در زمان یک سیکل قطع می‌شود.">Zone differential removes grading issues for transformers and busbars — faults clear in one cycle-class time.</li><li data-en="Run a coordination study (curves overlapped) before energisation and archive it with the QC dossier." data-fa="قبل از برق‌دار کردن، مطالعه هماهنگی (روی‌هم‌گذاری منحنی‌ها) اجرا و همراه پرونده QC بایگانی شود.">Run a coordination study (curves overlapped) before energisation and archive it with the QC dossier.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="circuit-breakers.html"><i class="fas fa-circle bullet"></i><span data-en="Circuit Breakers" data-fa="کلیدهای حفاظتی">Circuit Breakers</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="mv-switchgear.html"><i class="fas fa-circle bullet"></i><span data-en="MV Switchgear" data-fa="تابلوهای فشار متوسط">MV Switchgear</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../quality/standard-iec-60909.html"><i class="fas fa-circle bullet"></i><span data-en="IEC 60909 Short-Circuit" data-fa="اتصال‌کوتاه IEC 60909">IEC 60909 Short-Circuit</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

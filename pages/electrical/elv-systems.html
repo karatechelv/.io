@@ -10,6 +10,9 @@
     <meta property="og:description" content="SELV, PELV and FELV per IEC 60364-4-11: limits, separation and ELV applications.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/elv-systems.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'SELV, PELV and FELV per IEC 60364-4-11: limits, separat
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="ELV Systems" data-fa="سیستم‌های ولتاژ خیلی پایین">ELV Systems</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'SELV, PELV and FELV per IEC 60364-4-11: limits, separat
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Definitions and limits" data-fa="تعاریف و حدود">Definitions and limits</span></h2><p class="card-text" data-en="Extra-low-voltage means voltages not exceeding 50 V AC rms or 120 V DC ripple-free. The sub-types differ in how the source is separated from the mains and whether one pole is earthed." data-fa="ولتاژ خیلی پایین به ولتاژ حداکثر ۵۰ ولت AC مؤثر یا ۱۲۰ ولت DC بدون موج‌مونده گفته می‌شود. زیرگروه‌ها از نظر جداسازی منبع از برق شهر و زمین‌شدن یکی از قطب‌ها با هم تفاوت دارند.">Extra-low-voltage means voltages not exceeding 50 V AC rms or 120 V DC ripple-free. The sub-types differ in how the source is separated from the mains and whether one pole is earthed.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Type" data-fa="نوع">Type</th><th data-en="Source separation" data-fa="جداسازی منبع">Source separation</th><th data-en="Earthing" data-fa="ارت">Earthing</th><th data-en="Typical example" data-fa="مثال">Typical example</th></tr></thead><tbody><tr><td>SELV</td><td>Safety-isolated (IEC 61558 transformer)</td><td>None</td><td>Door intercom, CCTV cameras</td></tr><tr><td>PELV</td><td>Safety-isolated</td><td>One point earthed</td><td>PLC I/O common, controls in tanks</td></tr><tr><td>FELV</td><td>Functional only</td><td>As required</td><td>Auxiliary supply derived inside equipment</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-lightbulb"></i> <span data-en="Design practice" data-fa="نکات طراحی">Design practice</span></h2><ul class="dot-list"><li data-en="Fire-alarm loops, access control and PA systems are designed at 24 V DC for battery-backed resilience." data-fa="حلقه‌های اعلان حریق، کنترل تردد و سیستم PA برای پایداری با باتری‌پشتیبان در ۲۴ ولت DC طراحی می‌شوند.">Fire-alarm loops, access control and PA systems are designed at 24 V DC for battery-backed resilience.</li><li data-en="Keep ELV cables segregated from LV; when they share a tray use a barrier or maintain the distance the code requires." data-fa="کابل‌های ELV از فشار ضعیف جدا بمانند؛ در صورت اشتراک نردبان، جداکننده یا فاصله مورد نیاز کد رعایت شود.">Keep ELV cables segregated from LV; when they share a tray use a barrier or maintain the distance the code requires.</li><li data-en="SELV circuits must not enter the same enclosure as LV parts unless separated by insulation, barriers or an earthed screen." data-fa="مدارهای SELV نباید بدون جداسازی (عایق، مانع یا حائل ارت‌شده) با بخش‌های فشار ضعیف در یک enclosure باشند.">SELV circuits must not enter the same enclosure as LV parts unless separated by insulation, barriers or an earthed screen.</li><li data-en="Document the power budget of every ELV loop — PSU capacity, cable length and voltage drop at the far end." data-fa="بیلان توان هر حلقه ELV مستند شود — ظرفیت منبع، طول کابل و افت ولتاژ انتهای خط.">Document the power budget of every ELV loop — PSU capacity, cable length and voltage drop at the far end.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="earthing-grounding.html"><i class="fas fa-circle bullet"></i><span data-en="Earthing &amp; Grounding" data-fa="ارتینگ و برق‌گیر">Earthing &amp; Grounding</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../automation/overview.html"><i class="fas fa-circle bullet"></i><span data-en="Automation Overview" data-fa="مرور اتوماسیون">Automation Overview</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../hse/safety.html"><i class="fas fa-circle bullet"></i><span data-en="HSE Safety" data-fa="ایمنی HSE">HSE Safety</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

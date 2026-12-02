@@ -10,6 +10,9 @@
     <meta property="og:description" content="Utilization categories AC-1 to AC-4, coil tolerances and motor switching per IEC 60947-4-1.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/contactors.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Utilization categories AC-1 to AC-4, coil tolerances an
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="Contactors" data-fa="کانتاکتورها">Contactors</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Utilization categories AC-1 to AC-4, coil tolerances an
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Duty categories" data-fa="دسته‌های کاربری">Duty categories</span></h2><p class="card-text" data-en="A contactor is rated by the load it switches, not by its frame size. IEC 60947-4-1 defines utilization categories that describe the making and breaking stress." data-fa="توان کانتاکتور بر اساس باری که قطع و وصل می‌کند تعیین می‌شود نه اندازه بدنه. استاندارد IEC 60947-4-1 دسته‌های کاربری را تعریف می‌کند که شدت قطع و وصل را توصیف می‌کنند.">A contactor is rated by the load it switches, not by its frame size. IEC 60947-4-1 defines utilization categories that describe the making and breaking stress.</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Category" data-fa="دسته">Category</th><th data-en="Load" data-fa="نوع بار">Load</th><th data-en="Typical example" data-fa="مثال رایج">Typical example</th></tr></thead><tbody><tr><td>AC-1</td><td>Resistive, cosφ ≥ 0.95</td><td>Heaters, lighting boards</td></tr><tr><td>AC-3</td><td>Squirrel-cage motors, breaking ~5.8×In</td><td>Pumps, fans, compressors</td></tr><tr><td>AC-4</td><td>Plugging / inching</td><td>Hoists, rapid jog duty</td></tr></tbody></table></div><ul class="dot-list"><li data-en="Coils accept roughly 85–110% of rated control voltage; DC coils or wide-range electronic coils suit unstable supplies." data-fa="بوبین‌ها حدود ۸۵ تا ۱۱۰ درصد ولتاژ کنترل را تحمل می‌کنند؛ بوبین DC یا بوبین الکترونیکی وایدبرنج برای تغذیه ناپایدار مناسب‌تر است.">Coils accept roughly 85–110% of rated control voltage; DC coils or wide-range electronic coils suit unstable supplies.</li><li data-en="Auxiliary NO/NC contacts build the interlocks: star-delta, reversing, and feedback to the PLC." data-fa="کنتاکت‌های کمکی NO/NC برای اینترلاک‌ها استفاده می‌شوند: ستاره-مثلث، برگشت جهت و بازخورد به PLC.">Auxiliary NO/NC contacts build the interlocks: star-delta, reversing, and feedback to the PLC.</li><li data-en="Motor rating tables give the AC-3 kW at 400 V — always re-check at your actual voltage." data-fa="جدول‌های توان موتور، کیلووات AC-3 را در ۴۰۰ ولت می‌دهند — همیشه در ولتاژ واقعی پروژه بازبینی کنید.">Motor rating tables give the AC-3 kW at 400 V — always re-check at your actual voltage.</li></ul></div><div class="content-card"><h2 class="card-title"><i class="fas fa-shield-halved"></i> <span data-en="Pairing with overload relays" data-fa="هم‌زوجی با رله اضافه‌بار">Pairing with overload relays</span></h2><p class="card-text" data-en="The contactor carries and switches; the thermal or electronic overload relay protects the motor cable and winding. Set it near the motor nameplate FLC, not the contactor rating." data-fa="کانتاکتور وظیفه وصل و قطع را دارد؛ رله حرارتی یا الکترونیکی اضافه‌بار، کابل و سیم‌پیچ موتور را حفاظت می‌کند. تنظیم آن نزدیک جریان نامیِ پلاک موتور است، نه جریان نامی کانتاکتور.">The contactor carries and switches; the thermal or electronic overload relay protects the motor cable and winding. Set it near the motor nameplate FLC, not the contactor rating.</p><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="For star-delta starting, size the delta and star contactors at roughly 0.58× motor line current; the main contactor carries full current." data-fa="در استارت ستاره-مثلث، کانتاکتورهای مثلث و ستاره را حدود ۰٫۵۸ برابر جریان خطی موتور انتخاب می‌کنند؛ کانتاکتور اصلی جریان کامل را تحمل می‌کند.">For star-delta starting, size the delta and star contactors at roughly 0.58× motor line current; the main contactor carries full current.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="circuit-breakers.html"><i class="fas fa-circle bullet"></i><span data-en="Circuit Breakers" data-fa="کلیدهای حفاظتی">Circuit Breakers</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="protection.html"><i class="fas fa-circle bullet"></i><span data-en="Protection &amp; Relays" data-fa="حفاظت و رله‌ها">Protection &amp; Relays</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../tools/motor-current.html"><i class="fas fa-circle bullet"></i><span data-en="Motor Current Tool" data-fa="ابزار جریان موتور">Motor Current Tool</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';

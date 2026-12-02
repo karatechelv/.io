@@ -10,6 +10,9 @@
     <meta property="og:description" content="Parts, ratings (Icc, Icw, forms of separation) and the three verification routes of the current LV assemblies standard.">
     <meta property="og:type" content="article">
     <link rel="canonical" href="https://karatechelv.ir/pages/electrical/standard-iec-61439.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -236,6 +239,9 @@ body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
 .footer a { color: var(--accent-indigo); text-decoration: none; }
 .footer a:hover { color: var(--accent-cyan); }
 
+.brand { display: inline-flex; align-items: center; gap: 9px; }
+.brand-logo { height: 30px; width: auto; border-radius: 6px; flex: 0 0 auto; }
+
 @media (max-width: 768px) {
     .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
     .datetime-widget { display: none; }
@@ -259,7 +265,7 @@ const META_DESC = { en: 'Parts, ratings (Icc, Icw, forms of separation) and the 
 
 <header class="header">
     <div class="header-left">
-        <a class="brand" href="https://karatechelv.ir/">KARATECH <span>ELV</span></a>
+        <a class="brand" href="https://karatechelv.ir/"><img class="brand-logo" src="../../assets/images/logo-header.png" alt="Karatech ELV logo">KARATECH <span>ELV</span></a>
         <nav class="breadcrumb"><a href="https://karatechelv.ir/" data-en="Home" data-fa="خانه">Home</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><a href="../../index.html" data-en="Electrical" data-fa="برق">Electrical</a><i class="fas fa-chevron-right" style="font-size:0.6rem;"></i><span data-en="IEC 61439 Assemblies" data-fa="استاندارد تابلوهای IEC 61439">IEC 61439 Assemblies</span></nav>
     </div>
     <div class="datetime-widget">
@@ -289,7 +295,7 @@ const META_DESC = { en: 'Parts, ratings (Icc, Icw, forms of separation) and the 
 <div class="content-area"><div class="content-card"><h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="Parts and key ratings" data-fa="بخش‌ها و رتبه‌های کلیدی">Parts and key ratings</span></h2><p class="card-text" data-en="IEC 61439-1 gives the general rules, -2 covers power switchgear assemblies (like main LV boards) and -3 covers distribution boards operated by ordinary persons. The rated short-circuit withstand appears as Icw (time-rated) or Icc (current-only)." data-fa="IEC 61439-1 قواعد عمومی است، بخش -2 تابلوهای کلیدزنی قدرت (مانند تابلوهای اصلی LV) و بخش -3 تابلوهای توزیع قابل‌استفاده توسط اشخاص عادی را پوشش می‌دهد. تحمل اتصال‌کوتاه به صورت Icw (زمان‌دار) یا Icc (فقط جریان) بیان می‌شود.">IEC 61439-1 gives the general rules, -2 covers power switchgear assemblies (like main LV boards) and -3 covers distribution boards operated by ordinary persons. The rated short-circuit withstand appears as Icw (time-rated) or Icc (current-only).</p><div style="overflow-x:auto;"><table class="article-table"><thead><tr><th data-en="Form" data-fa="فرم">Form</th><th data-en="What is separated" data-fa="چه چیزی جدا می‌شود">What is separated</th><th data-en="Where used" data-fa="کاربرد">Where used</th></tr></thead><tbody><tr><td>Form 1</td><td>Nothing internal</td><td>Simple final boards</td></tr><tr><td>Form 2</td><td>Busbars from functional units</td><td>Small distribution boards</td></tr><tr><td>Form 3</td><td>Units separated from each other and busbars</td><td>Process/industrial boards</td></tr><tr><td>Form 4</td><td>As Form 3 including outgoing terminals</td><td>Panels with live-terminals risk</td></tr></tbody></table></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-clipboard-check"></i> <span data-en="Three verification routes" data-fa="سه مسیر راستی‌آزمایی">Three verification routes</span></h2><ul class="dot-list"><li data-en="Testing of an assembly (or representative design) in an independent lab — the strongest evidence." data-fa="تست تابلو (یا طرح نماینده) در آزمایشگاه مستقل — قوی‌ترین مدرک.">Testing of an assembly (or representative design) in an independent lab — the strongest evidence.</li><li data-en="Derivation by comparison against a verified design, with documented limits." data-fa="استنتاج با مقایسه با یک طرح راستی‌آزمایی‌شده، همراه با حدود مستند.">Derivation by comparison against a verified design, with documented limits.</li><li data-en="Application of design rules from the standard itself, again fully documented." data-fa="به‌کارگیری قواعد طراحی خود استاندارد، این بار هم به‌طور کامل مستند.">Application of design rules from the standard itself, again fully documented.</li><li data-en="Routine tests on every panel: wiring/operational check, insulation resistance and functional tests." data-fa="تست‌های روتین روی هر تابلو: بررسی سیم‌کشی و عملکرد، مقاومت عایقی و تست عملکردی.">Routine tests on every panel: wiring/operational check, insulation resistance and functional tests.</li></ul><div class="tip-box"><b data-en="Tip" data-fa="نکته">Tip</b> <span data-en="Ask for the design-verification certificate of the assembly series plus the routine test report of your exact serial number." data-fa="گواهی راستی‌آزمایی طرح سری تابلو و گزارش تست روتین شماره سریال همان تابلو را مطالبه کنید.">Ask for the design-verification certificate of the assembly series plus the routine test report of your exact serial number.</span></div></div><div class="content-card"><h2 class="card-title"><i class="fas fa-diagram-project"></i> <span data-en="Related pages" data-fa="صفحه‌های مرتبط">Related pages</span></h2><ul class="tree-list"><a class="tree-link" href="standard-iec-60439.html"><i class="fas fa-circle bullet"></i><span data-en="IEC 60439 (Withdrawn)" data-fa="IEC 60439 (منسوخ)">IEC 60439 (Withdrawn)</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="../quality/standard-iec-61439.html"><i class="fas fa-circle bullet"></i><span data-en="61439 from the QC View" data-fa="61439 از دید کنترل کیفیت">61439 from the QC View</span><i class="fas fa-chevron-left arrow"></i></a><a class="tree-link" href="busbars.html"><i class="fas fa-circle bullet"></i><span data-en="Busbar Design" data-fa="طراحی شینه">Busbar Design</span><i class="fas fa-chevron-left arrow"></i></a></ul></div></div></main>
 <footer class="footer">
     <p><span class="f-brand">KARATECH <span>ELV</span></span> · Engineering · Automation · Intelligence</p>
-    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.github.io/_site/">karatechelv.github.io/_site/</a></p>
+    <p>Designed by Mohsen Keramati Layegh · <span data-en="Designer:" data-fa="طراح:">Designer:</span> محسن کرامتی لایق | <a href="https://karatechelv.ir/">karatechelv.ir</a></p>
 </footer>
 <script>
 let currentLang = localStorage.getItem('karatech-lang') || 'en';
