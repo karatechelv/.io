@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>مستندسازی — لیست قطعات و BOM | قسمت ۶ از ۱۰</title>
+    <meta name="description" content="قسمت ششم سری آموزش صفر تا صد EPLAN: تولید خودکار لیست قطعات از دل نقشه، تنظیم ستون‌ها و گروه‌بندی گزارش، دیاگرام ترمینال برای کارگاه و خروجی تمیز Excel و PDF برای خرید — نقشه یک بار، کاغذبازی هر روز.">
+    <meta name="keywords" content="EPLAN, آموزش EPLAN, BOM, لیست قطعات, Parts List, Reports, گزارش‌گیری, خروجی Excel, دیاگرام ترمینال, Terminal Diagram, PDF Export, تابلو برق, برق صنعتی, اتوماسیون, KARATECH ELV">
+    <meta property="og:title" content="مستندسازی — لیست قطعات و BOM">
+    <meta property="og:description" content="قسمت ششم از سری آموزش صفر تا صد EPLAN">
+    <meta property="og:image" content="https://karatechelv.github.io/_site/pages/articles/eplan-bom-report.jpg">
+    <meta property="og:type" content="article">
+    <link rel="canonical" href="https://karatechelv.github.io/_site/pages/articles/eplan-part06.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="https://karatechelv.github.io/_site/favicon.ico" sizes="48x32x16"/>
+    <link rel="icon" type="image/png" sizes="512x512" href="https://karatechelv.github.io/_site/favicon-512.png"/>
+    <style>
+:root {
+    --text-main: #ffffff;
+    --text-muted: #8b8f99;
+    --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --accent-indigo: #4d8bff;
+    --accent-cyan: #00f2ff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Playfair Display', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, #0a1a2e 0%, #04101f 40%, #000000 80%);
+    overflow-x: hidden;
+}
+body.rtl { font-family: 'Vazirmatn', sans-serif; direction: rtl; }
+body::after {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.04; pointer-events: none; z-index: 9999; mix-blend-mode: overlay;
+}
+
+/* ===== header ===== */
+.header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 40px; background: rgba(10, 20, 35, 0.6); backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(77, 139, 255, 0.15); position: sticky; top: 0; z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.brand { font-size: 1.4rem; font-weight: 700; letter-spacing: 1px; text-decoration: none; color: var(--text-main); }
+.brand span { color: var(--accent-indigo); font-style: italic; font-weight: 500; }
+body.rtl .brand { font-family: 'Markazi Text', sans-serif; font-size: 1.6rem; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+.breadcrumb a:hover { color: var(--accent-indigo); }
+.breadcrumb span { color: var(--accent-cyan); }
+body.rtl .breadcrumb { font-family: 'Vazirmatn', sans-serif; font-size: 1rem; }
+.datetime-widget { display: flex; flex-direction: column; align-items: center; font-size: 0.85rem; color: var(--text-muted); font-family: monospace; }
+.time-display { color: var(--accent-cyan); font-weight: 600; font-size: 1rem; }
+body.rtl .datetime-widget { font-family: 'Vazirmatn', monospace; }
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.back-btn {
+    background: transparent; border: 1px solid rgba(77, 139, 255, 0.3); color: var(--accent-indigo);
+    padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.3s;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.back-btn:hover { background: rgba(77, 139, 255, 0.1); box-shadow: 0 0 15px rgba(77, 139, 255, 0.2); }
+.lang-switch { display: flex; gap: 8px; }
+.lang-btn { background: transparent; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-muted); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.3s; }
+.lang-btn.active, .lang-btn:hover { background: rgba(77, 139, 255, 0.1); color: var(--accent-indigo); border-color: rgba(77, 139, 255, 0.3); }
+
+/* ===== main ===== */
+.main-content {
+    flex: 1; position: relative; display: flex; flex-direction: column; align-items: center;
+    padding: 60px 20px; max-width: 900px; margin: 0 auto; width: 100%;
+}
+.aurora { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; mix-blend-mode: screen; }
+.aurora-1 { width: 500px; height: 500px; background: rgba(77, 139, 255, 0.1); top: -10%; left: 10%; animation: drift1 15s ease-in-out infinite; }
+.aurora-2 { width: 400px; height: 400px; background: rgba(0, 242, 255, 0.06); bottom: -10%; right: 10%; animation: drift2 18s ease-in-out infinite; }
+@keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(80px, 50px) scale(1.1); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px, -30px) scale(1.2); } }
+
+.page-header { text-align: center; margin-bottom: 40px; position: relative; z-index: 2; width: 100%; }
+.page-icon { font-size: 3rem; color: var(--accent-indigo); margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--accent-indigo)); }
+.page-title { font-size: 2.5rem; font-weight: 300; font-style: italic; margin-bottom: 10px; color: rgba(255,255,255,0.95); }
+body.rtl .page-title { font-family: 'Markazi Text', sans-serif; font-style: normal; font-weight: 700; font-size: 3rem; }
+.page-title b { font-weight: 700; font-style: normal; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.page-desc { font-style: italic; color: rgba(255,255,255,0.4); font-size: 1rem; letter-spacing: 1px; max-width: 700px; margin: 0 auto; }
+body.rtl .page-desc { font-family: 'Vazirmatn', sans-serif; font-style: normal; font-size: 1.1rem; }
+
+/* ===== content cards ===== */
+.content-area { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; gap: 30px; }
+.content-card {
+    background: rgba(10, 20, 35, 0.4);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent-indigo);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+body.rtl .content-card { border-left: none; border-right: 3px solid var(--accent-indigo); }
+.content-card:hover { border-color: var(--accent-cyan); box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 15px rgba(0, 242, 255, 0.1); }
+.card-title { font-size: 1.5rem; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+body.rtl .card-title { font-family: 'Markazi Text', sans-serif; font-size: 1.8rem; font-weight: 600; }
+.card-title i { color: var(--accent-cyan); }
+.card-text { color: rgba(255,255,255,0.7); line-height: 1.8; font-size: 1rem; margin-bottom: 15px; }
+body.rtl .card-text { font-family: 'Vazirmatn', sans-serif; font-size: 1.1rem; }
+.card-text:last-child { margin-bottom: 0; }
+.card-text b { color: var(--accent-cyan); font-weight: 600; }
+.card-sub { font-size: 1.15rem; color: rgba(255,255,255,0.9); margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+body.rtl .card-sub { font-family: 'Markazi Text', sans-serif; font-size: 1.4rem; }
+.card-sub i { color: var(--accent-indigo); font-size: 0.85rem; }
+
+/* ===== tree links ===== */
+.tree-list { list-style: none; padding: 0; margin-top: 10px; }
+.tree-list li { border-bottom: 1px solid rgba(255,255,255,0.05); }
+.tree-list li:last-child { border-bottom: none; }
+.tree-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 15px 10px; font-size: 0.95rem; line-height: 1.6;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    transition: 0.3s ease; border-radius: 8px;
+}
+body.rtl .tree-link { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.tree-link i.bullet { color: var(--accent-cyan); font-size: 0.6rem; transition: 0.3s; }
+.tree-link i.arrow { margin-left: auto; color: var(--text-muted); font-size: 0.8rem; opacity: 0; transition: 0.3s; }
+body.rtl .tree-link i.arrow { margin-left: 0; margin-right: auto; }
+.tree-link:hover { color: var(--accent-cyan); background: rgba(0, 242, 255, 0.05); transform: translateX(10px); }
+body.rtl .tree-link:hover { transform: translateX(-10px); }
+.tree-link:hover i.bullet { color: var(--accent-indigo); transform: scale(1.5); }
+.tree-link:hover i.arrow { opacity: 1; color: var(--accent-cyan); }
+.tree-link.locked { pointer-events: none; opacity: 0.45; }
+.tree-link .part-no { color: var(--accent-indigo); font-weight: 600; }
+.tree-link .row-date { font-size: 0.8rem; color: var(--text-muted); font-family: monospace; }
+body.rtl .tree-link .row-date { font-family: 'Vazirmatn', monospace; }
+
+/* ===== badges / chips ===== */
+.b-new, .b-soon, .b-tomorrow, .b-done {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 20px; margin: 0 6px; vertical-align: middle;
+}
+.b-new { background: rgba(0, 242, 255, 0.12); color: var(--accent-cyan); border: 1px solid rgba(0, 242, 255, 0.45); box-shadow: 0 0 12px rgba(0, 242, 255, 0.15); }
+.b-tomorrow { background: rgba(77, 139, 255, 0.12); color: var(--accent-indigo); border: 1px solid rgba(77, 139, 255, 0.45); }
+.b-soon { background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.12); }
+.b-done { background: rgba(0, 255, 157, 0.1); color: #00ff9d; border: 1px solid rgba(0, 255, 157, 0.4); }
+.meta-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 35px; position: relative; z-index: 2; width: 100%; }
+.meta-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: var(--text-muted);
+    background: rgba(10, 20, 35, 0.5); border: 1px solid rgba(77, 139, 255, 0.2);
+    padding: 6px 14px; border-radius: 30px;
+}
+body.rtl .meta-chip { font-family: 'Vazirmatn', sans-serif; }
+.meta-chip i { color: var(--accent-cyan); font-size: 0.75rem; }
+
+/* ===== progress ===== */
+.progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; margin: 12px 0 8px; }
+.progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan)); box-shadow: 0 0 15px rgba(0, 242, 255, 0.4); transition: width 1.2s ease; }
+.progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); }
+body.rtl .progress-label { font-family: 'Vazirmatn', sans-serif; }
+
+/* ===== code / paths / tables ===== */
+.formula-link {
+    display: block; text-decoration: none; margin: 15px 0;
+    background: #050a14; border: 1px solid rgba(77, 139, 255, 0.2);
+    border-radius: 8px; padding: 15px 20px;
+    font-family: 'Courier New', monospace; color: var(--accent-cyan);
+    font-size: 1.1rem; direction: ltr; text-align: center;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+a.formula-link:hover { border-color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); transform: translateY(-2px); }
+.inline-code {
+    background: #050a14; border: 1px solid rgba(77, 139, 255, 0.25); border-radius: 5px;
+    font-family: 'Courier New', monospace; color: var(--accent-cyan);
+    padding: 2px 8px; font-size: 0.9em; direction: ltr; unicode-bidi: embed; display: inline-block;
+}
+.article-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95rem; }
+.article-table th {
+    text-align: right; padding: 12px 14px; color: var(--accent-cyan);
+    border-bottom: 2px solid rgba(77, 139, 255, 0.4); font-weight: 600; font-size: 0.9rem;
+}
+body:not(.rtl) .article-table th { text-align: left; }
+.article-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); line-height: 1.7; }
+body.rtl .article-table td, body.rtl .article-table th { font-family: 'Vazirmatn', sans-serif; }
+.article-table td code { font-family: 'Courier New', monospace; color: var(--accent-cyan); direction: ltr; unicode-bidi: embed; }
+.article-table tr:last-child td { border-bottom: none; }
+
+/* ===== tip / warning boxes ===== */
+.tip-box, .warning-box {
+    border-radius: 10px; padding: 18px 22px; margin: 20px 0;
+    font-size: 0.95rem; line-height: 1.9; color: rgba(255,255,255,0.75);
+}
+body.rtl .tip-box, body.rtl .warning-box { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.tip-box { background: rgba(0, 242, 255, 0.05); border-left: 3px solid var(--accent-cyan); }
+body.rtl .tip-box { border-left: none; border-right: 3px solid var(--accent-cyan); }
+.warning-box { background: rgba(255, 140, 66, 0.06); border-left: 3px solid #ff8c42; }
+body.rtl .warning-box { border-left: none; border-right: 3px solid #ff8c42; }
+.tip-box b { color: var(--accent-cyan); }
+.warning-box b { color: #ff8c42; }
+
+/* ===== dot list ===== */
+.dot-list { list-style: none; margin: 10px 0; }
+.dot-list li { padding: 9px 0; color: rgba(255,255,255,0.7); line-height: 1.8; display: flex; align-items: baseline; gap: 12px; }
+body.rtl .dot-list li { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.dot-list li::before { content: '\f111'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 0.5rem; color: var(--accent-cyan); flex-shrink: 0; }
+
+/* ===== article figures ===== */
+.article-figure { margin: 22px 0; }
+.article-figure .img-frame { background: #050a14; border: 1px solid rgba(77, 139, 255, 0.25); border-radius: 10px; padding: 8px; direction: ltr; transition: 0.3s; }
+.article-figure .img-frame:hover { border-color: rgba(0, 242, 255, 0.45); }
+.article-figure img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.article-figure.narrow { max-width: 380px; margin-left: auto; margin-right: auto; }
+.article-figure.mid { max-width: 580px; margin-left: auto; margin-right: auto; }
+.article-figure figcaption { margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); text-align: center; line-height: 1.7; }
+body.rtl .article-figure figcaption { font-family: 'Vazirmatn', sans-serif; }
+.article-figure figcaption b { color: var(--accent-cyan); font-weight: 600; }
+
+/* ===== teaser + pager + footer ===== */
+.teaser-card {
+    position: relative; z-index: 2; text-align: center;
+    background: linear-gradient(135deg, rgba(77, 139, 255, 0.12), rgba(0, 242, 255, 0.05));
+    border: 1px solid rgba(0, 242, 255, 0.35); border-radius: 14px;
+    padding: 30px; margin-top: 10px;
+}
+.teaser-card h3 { color: #fff; font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+body.rtl .teaser-card h3 { font-family: 'Markazi Text', sans-serif; font-size: 1.7rem; }
+.teaser-card h3 i { color: var(--accent-cyan); }
+.teaser-card p { color: rgba(255,255,255,0.65); line-height: 1.8; font-size: 0.95rem; }
+body.rtl .teaser-card p { font-family: 'Vazirmatn', sans-serif; font-size: 1.05rem; }
+.teaser-card .tomorrow { margin-top: 10px; color: var(--accent-indigo); font-size: 0.85rem; letter-spacing: 1px; }
+.pager { display: flex; gap: 15px; position: relative; z-index: 2; width: 100%; }
+.pager a, .pager span {
+    flex: 1; text-align: center; text-decoration: none; padding: 14px 18px; border-radius: 10px;
+    border: 1px solid rgba(77, 139, 255, 0.25); color: var(--accent-indigo); font-weight: 600; font-size: 0.9rem;
+    transition: 0.3s; background: rgba(10, 20, 35, 0.4);
+}
+.pager a:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0, 242, 255, 0.15); }
+.pager span.locked { opacity: 0.4; pointer-events: none; color: var(--text-muted); }
+body.rtl .pager a, body.rtl .pager span { font-family: 'Vazirmatn', sans-serif; }
+.footer {
+    text-align: center; padding: 30px 20px 40px; color: var(--text-muted);
+    font-size: 0.85rem; border-top: 1px solid rgba(77, 139, 255, 0.1);
+    margin-top: 60px; position: relative; z-index: 2; width: 100%;
+}
+body.rtl .footer { font-family: 'Vazirmatn', sans-serif; }
+.footer .f-brand { color: var(--text-main); font-weight: 700; letter-spacing: 1px; }
+.footer .f-brand span { color: var(--accent-indigo); font-style: italic; }
+.footer a { color: var(--accent-indigo); text-decoration: none; }
+.footer a:hover { color: var(--accent-cyan); }
+
+@media (max-width: 768px) {
+    .header { flex-wrap: wrap; gap: 10px; padding: 15px; }
+    .datetime-widget { display: none; }
+    .main-content { padding: 30px 15px; }
+    .page-title { font-size: 1.8rem; }
+    body.rtl .page-title { font-size: 2.2rem; }
+    .content-card { padding: 20px; }
+    .tree-link:hover { transform: none; }
+    .pager { flex-direction: column; }
+    .article-table { font-size: 0.85rem; }
+    .article-table th, .article-table td { padding: 8px 10px; }
+}
+</style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "مستندسازی با EPLAN — لیست قطعات و BOM | قسمت ۶ از ۱۰",
+      "image": "https://karatechelv.github.io/_site/pages/articles/eplan-bom-report.jpg",
+      "author": {"@type": "Person", "name": "Mohsen Keramati Layegh"},
+      "publisher": {"@type": "Organization", "name": "Karatech ELV", "logo": {"@type": "ImageObject", "url": "https://karatechelv.github.io/_site/favicon-512.png"}},
+      "inLanguage": "fa",
+      "mainEntityOfPage": "https://karatechelv.github.io/_site/pages/articles/eplan-part06.html"
+    }
+    </script>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <a class="brand" href="https://karatechelv.github.io/_site/">KARATECH <span>ELV</span></a>
+        <div class="breadcrumb"><a href="index.html" data-en="Articles" data-fa="مقالات">Articles</a><i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i><span data-en="EPLAN · Part 6" data-fa="EPLAN · قسمت ۶">EPLAN · Part 6</span></div>
+    </div>
+    <div class="datetime-widget">
+        <div class="date-display" id="dateDisplay"></div>
+        <div class="time-display" id="timeDisplay"></div>
+    </div>
+    <div class="header-actions">
+        <a href="index.html" class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i> <span data-en="Back to Articles" data-fa="بازگشت به مقالات">Back to Articles</span>
+        </a>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="fa">FA</button>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+
+    <div class="page-header">
+        <div class="page-icon"><i class="fas fa-file-lines"></i></div>
+        <h1 class="page-title" data-en="Documentation — <b>Parts List &amp; BOM</b>" data-fa="مستندسازی — <b>لیست قطعات و BOM</b>">Documentation — <b>Parts List &amp; BOM</b></h1>
+        <p class="page-desc" data-en="Part 6 of 10 — the drawing turns into paperwork automatically: BOM, terminal diagram, Excel and PDF exports." data-fa="قسمت ۶ از ۱۰ — نقشه خودکار به کاغذبازی تبدیل می‌شود: BOM، دیاگرام ترمینال و خروجی‌های Excel و PDF.">قسمت ۶ از ۱۰ — نقشه خودکار به کاغذبازی تبدیل می‌شود: BOM، دیاگرام ترمینال و خروجی‌های Excel و PDF.</p>
+    </div>
+
+    <div class="meta-chips">
+        <span class="meta-chip"><i class="fas fa-graduation-cap"></i><span data-en="Series: EPLAN 101" data-fa="سری: آموزش صفر تا صد EPLAN">Series: EPLAN 101</span></span>
+        <span class="meta-chip"><i class="fas fa-layer-group"></i><span data-en="Part 6 / 10" data-fa="قسمت ۶ از ۱۰">Part 6 / 10</span></span>
+        <span class="meta-chip"><i class="fas fa-calendar-day"></i><span data-en="Dec 2, 2026" data-fa="۱۴۰۵/۰۹/۱۱">Dec 2, 2026</span></span>
+    </div>
+
+<div class="content-card">
+    <h2 class="card-title"><i class="fas fa-bars-progress"></i> <span data-en="Series Progress" data-fa="پیشرفت سری">Series Progress</span></h2>
+    <div class="progress-track"><div class="progress-fill" style="width: 60%"></div></div>
+    <div class="progress-label"><span data-en="EPLAN 101 — Part 6 of 10 · 60% complete" data-fa="آموزش صفر تا صد EPLAN — قسمت ۶ از ۱۰ · پیشرفت ۶۰٪">EPLAN 101 — Part 6 of 10 · 60% complete</span></div>
+</div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-circle-info"></i> <span data-en="From Drawing to Paperwork — Why Reports?" data-fa="از نقشه تا کاغذبازی — چرا گزارش‌ها؟">From Drawing to Paperwork — Why Reports?</span></h2>
+            <p class="card-text" data-fa="در قسمت قبل مدار به انبار وصل شد؛ رکورد هر قطعه با شماره سفارش واقعی پشت تگ‌های نقشه نشست. اما تا وقتی این دانش را به خروجی تبدیل نکنی، همه‌چیز فقط داخل پروژه است: واحد خرید نمی‌داند چه بخرد، کارگاه نمی‌داند ترمینال اول هر سیم کجاست و مدیر پروژه هیچ برگه‌ای برای امضا ندارد. گزارش‌ها دقیقاً همین‌جا وارد می‌شوند: EPLAN خودش نقشه را می‌خواند و برگه‌ها را تولید می‌کند — نه تایپ دستی، نه کپی، نه یک فایل Excel جدا که یک هفته بعد از نقشه عقب می‌ماند." data-en="In the previous part the drawing got connected to the warehouse; every device tag now sits on a real part record with a real order number. Yet until you turn that knowledge into output, everything stays inside the project: procurement does not know what to buy, the shop floor does not know where the first wire lands, and the project manager holds no paper to sign. That is exactly where reports come in: EPLAN reads the drawing itself and produces the paperwork — no manual typing, no copying, no separate Excel file that lags one week behind the drawing.">در قسمت قبل مدار به انبار وصل شد؛ رکورد هر قطعه با شماره سفارش واقعی پشت تگ‌های نقشه نشست. اما تا وقتی این دانش را به خروجی تبدیل نکنی، همه‌چیز فقط داخل پروژه است: واحد خرید نمی‌داند چه بخرد، کارگاه نمی‌داند ترمینال اول هر سیم کجاست و مدیر پروژه هیچ برگه‌ای برای امضا ندارد. گزارش‌ها دقیقاً همین‌جا وارد می‌شوند: EPLAN خودش نقشه را می‌خواند و برگه‌ها را تولید می‌کند — نه تایپ دستی، نه کپی، نه یک فایل Excel جدا که یک هفته بعد از نقشه عقب می‌ماند.</p>
+            <p class="card-text" data-fa="در این قسمت سه خروجی کلیدی می‌سازیم: لیست قطعات (BOM) با شماره سفارش واقعی، دیاگرام ترمینال برای کارگاه، و خروجی‌های Excel و PDF برای گردش کار خرید و مستندسازی." data-en="In this part we build three key outputs: the parts list (BOM) with real order numbers, the terminal diagram for the shop floor, and clean Excel and PDF exports for procurement and documentation.">در این قسمت سه خروجی کلیدی می‌سازیم: لیست قطعات (BOM) با شماره سفارش واقعی، دیاگرام ترمینال برای کارگاه، و خروجی‌های Excel و PDF برای گردش کار خرید و مستندسازی.</p>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-table"></i> <span data-en="Step 1 — Generating the Parts List" data-fa="گام ۱: تولید لیست قطعات">Step 1 — Generating the Parts List</span></h2>
+            <p class="card-text" data-fa="گزارش‌ها در EPLAN صفحه‌هایی هستند که محتوایشان از دیتای پروژه تولید می‌شود؛ همان‌طور که مدار از نمادها ساخته می‌شود، لیست قطعات هم از رکوردهای قطعات ساخته می‌شود. مسیر ساخت گزارش:" data-en="Reports in EPLAN are pages whose content is generated from project data; just as the circuit is built from symbols, the parts list is built from part records. Create the report here:">گزارش‌ها در EPLAN صفحه‌هایی هستند که محتوایشان از دیتای پروژه تولید می‌شود؛ همان‌طور که مدار از نمادها ساخته می‌شود، لیست قطعات هم از رکوردهای قطعات ساخته می‌شود. مسیر ساخت گزارش:</p>
+            <div class="formula-link">Project data → Reports → New report → List of parts</div>
+            <p class="card-text" data-fa="در دیالوگ بازشده، نوع صفحه را <span class=&quot;inline-code&quot;>Overviews</span> انتخاب کن و شناسه صفحه را بده — مثلاً <span class=&quot;inline-code&quot;>(=G01+A1/7.1)</span>. EPLAN بلافاصله جدول لیست قطعات را روی صفحه درج می‌کند: هر قطعه یک ردیف، با تعداد، شماره قطعه، شماره سفارش و سازنده؛ و چون در قسمت قبل هر دستگاه صاحب رکورد شد، جدول از همان لحظه‌ی درج پر است." data-en="In the dialog, pick the <span class=&quot;inline-code&quot;>Overviews</span> page type and give the page a full name — e.g. <span class=&quot;inline-code&quot;>(=G01+A1/7.1)</span>. EPLAN immediately inserts the parts-list table on the page: one row per part with quantity, part number, order number and manufacturer; and because every device got its record in the previous part, the table is populated from the very first second.">در دیالوگ بازشده، نوع صفحه را <span class="inline-code">Overviews</span> انتخاب کن و شناسه صفحه را بده — مثلاً <span class="inline-code">(=G01+A1/7.1)</span>. EPLAN بلافاصله جدول لیست قطعات را روی صفحه درج می‌کند: هر قطعه یک ردیف، با تعداد، شماره قطعه، شماره سفارش و سازنده؛ و چون در قسمت قبل هر دستگاه صاحب رکورد شد، جدول از همان لحظه‌ی درج پر است.</p>
+            <figure class="article-figure">
+                <div class="img-frame"><img src="eplan-bom-report.jpg" alt="ساخت گزارش List of parts در EPLAN — مسیر Project data و Reports و New report، صفحه Overviews با شناسه G01+A1/7.1 و جدول لیست قطعات تولیدشده با تعداد و شماره سفارش" width="1120" height="820" loading="lazy"></div>
+                <figcaption><b data-en="Fig. 1 — " data-fa="شکل ۱ — ">شکل ۱ — </b><span data-en="Creating the List of parts report and the generated BOM table on the Overviews page — quantity, part and order number per row, with Update all reports after every drawing change." data-fa="ساخت گزارش لیست قطعات و جدول BOM تولیدشده روی صفحه Overviews — ردیفی با تعداد، شماره قطعه و شماره سفارش، به‌همراه Update all reports پس از هر تغییر نقشه">ساخت گزارش لیست قطعات و جدول BOM تولیدشده روی صفحه Overviews — ردیفی با تعداد، شماره قطعه و شماره سفارش، به‌همراه Update all reports پس از هر تغییر نقشه</span></figcaption>
+            </figure>
+            <div class="tip-box" data-fa="<b>💡 نکته حرفه‌ای:</b> بعد از هر تغییر نقشه، گزارش‌ها را بازآوری کن: راست‌کلیک روی صفحه گزارش و Update، یا برای کل پروژه <b>Tools → Reports → Update all reports</b>. لیستی که Update نشده، لیستِ دیروز است — و خریدِ دیروز، قطعه‌ی امروز را نمی‌خرد." data-en="<b>💡 Pro tip:</b> after every drawing change, refresh the reports: right-click the report page and Update, or for the whole project <b>Tools → Reports → Update all reports</b>. A list that has not been updated is yesterday's list — and yesterday's procurement does not buy today's parts."><b>💡 نکته حرفه‌ای:</b> بعد از هر تغییر نقشه، گزارش‌ها را بازآوری کن: راست‌کلیک روی صفحه گزارش و Update، یا برای کل پروژه <b>Tools → Reports → Update all reports</b>. لیستی که Update نشده، لیستِ دیروز است — و خریدِ دیروز، قطعه‌ی امروز را نمی‌خرد.</div>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-list-check"></i> <span data-en="Step 2 — Columns, Grouping and Quantity" data-fa="گام ۲: ستون‌ها، گروه‌بندی و تعداد">Step 2 — Columns, Grouping and Quantity</span></h2>
+            <p class="card-text" data-fa="لیست پیش‌فرض میانه‌ی راه است؛ برای سفارش واقعی، ستون‌ها و گروه‌بندی را خودت تنظیم کن:" data-en="The default list is half the job; for a real order you configure columns and grouping yourself:">لیست پیش‌فرض میانه‌ی راه است؛ برای سفارش واقعی، ستون‌ها و گروه‌بندی را خودت تنظیم کن:</p>
+            <div class="formula-link">Options → Settings → Projects → [Project] → Reports → List of parts</div>
+            <ul class="dot-list">
+                <li><span data-fa="ستون‌ها — حداقل: تعداد، شماره قطعه، شماره سفارش و سازنده؛ ستون فنی مثل ولتاژ کوئل برای خریدِ تخصصی تابلو اضافه می‌شود." data-en="Columns — the minimum: quantity, part number, order number and manufacturer; technical columns such as coil voltage are added for specialist panel procurement.">ستون‌ها — حداقل: تعداد، شماره قطعه، شماره سفارش و سازنده؛ ستون فنی مثل ولتاژ کوئل برای خریدِ تخصصی تابلو اضافه می‌شود.</span></li>
+                <li><span data-fa="گروه‌بندی — بر اساس Product grouping یا شناسه ساختاری؛ خرید می‌تواند همه ردیف‌های یک سازنده را با هم و یک‌جا سفارش دهد." data-en="Grouping — by Product grouping or structure identifier; procurement can then order all rows of one manufacturer in a single batch.">گروه‌بندی — بر اساس Product grouping یا شناسه ساختاری؛ خرید می‌تواند همه ردیف‌های یک سازنده را با هم و یک‌جا سفارش دهد.</span></li>
+                <li><span data-fa="جمع تعداد — دستگاه‌های هم‌قطعه جمع می‌شوند؛ ترمینال‌های چند-قطبی به‌ازای هر قطعه ترمینال شمرده می‌شوند: سه ترمینال سه‌قطبی یعنی ۹ ردیف ترمینال در لیست." data-en="Quantity — devices sharing one part are summed; multi-pole terminals count per pole: three three-pole terminals mean nine terminal rows in the list.">جمع تعداد — دستگاه‌های هم‌قطعه جمع می‌شوند؛ ترمینال‌های چند-قطبی به‌ازای هر قطعه ترمینال شمرده می‌شوند: سه ترمینال سه‌قطبی یعنی ۹ ردیف ترمینال در لیست.</span></li>
+                <li><span data-fa="اقلام عمومی — سیم و کابل هم به لیست می‌آیند؛ برایشان واحد (متر) و گروه جدا تعریف کن تا با قطعات نصبی قاطی نشوند." data-en="Generic items — wire and cable appear in the list too; give them a unit (metres) and their own group so they never mix with mounted parts.">اقلام عمومی — سیم و کابل هم به لیست می‌آیند؛ برایشان واحد (متر) و گروه جدا تعریف کن تا با قطعات نصبی قاطی نشوند.</span></li>
+            </ul>
+            <p class="card-text" data-fa="خروجی لیست قطعات برای تابلوی پمپ ما این شکلی است:" data-en="This is what the parts list looks like for our pump panel:">خروجی لیست قطعات برای تابلوی پمپ ما این شکلی است:</p>
+            <table class="article-table">
+                <tr><th data-en="Device" data-fa="دستگاه">دستگاه</th><th data-en="Quantity" data-fa="تعداد">تعداد</th><th data-en="Order number" data-fa="شماره سفارش">شماره سفارش</th><th data-en="Manufacturer" data-fa="سازنده">سازنده</th></tr>
+                <tr><td data-fa="کلید محافظ موتور -Q1" data-en="Motor protection breaker -Q1">کلید محافظ موتور -Q1</td><td><code>4</code></td><td><code>3RV2011-1JA15</code></td><td>Siemens</td></tr>
+                <tr><td data-fa="کنتاکتور -KM1" data-en="Contactor -KM1">کنتاکتور -KM1</td><td><code>4</code></td><td><code>3RT2016-1BB41</code></td><td>Siemens</td></tr>
+                <tr><td data-fa="رله حرارتی -F2" data-en="Overload relay -F2">رله حرارتی -F2</td><td><code>4</code></td><td><code>3RU2116-1BB1</code></td><td>Siemens</td></tr>
+                <tr><td data-fa="ترمینال -X1" data-en="Terminal -X1">ترمینال -X1</td><td><code>12</code></td><td><code>UT 2,5</code></td><td>Phoenix Contact</td></tr>
+                <tr><td data-fa="کابل تغذیه W1" data-en="Power cable W1">کابل تغذیه W1</td><td><code>25 m</code></td><td><code>H05VV-F 4G1,5</code></td><td data-fa="—" data-en="—">—</td></tr>
+            </table>
+            <div class="warning-box" data-fa="<b>⚠️ خطای رایج:</b> نگه‌داشتن یک فایل Excel دستی کنار پروژه. به‌محض اولین تغییر نقشه، اکسلِ دستی از لیستِ واقعی جدا می‌شود و روز سفارش، کمبود قطعه یا خرید اضافه رقم می‌خورد. یک قاعده: هر عددی که در اکسل دستی می‌بینی و در لیست EPLAN نیست، غیرقابل‌اعتماد است. شماره‌های سفارش این مثال آموزشی را هم قبل از خرید واقعی، با دیتا پورتال یا کاتالوگ سازنده تطبیق بده." data-en="<b>⚠️ Common mistake:</b> keeping a hand-made Excel file beside the project. From the very first drawing change, the manual file drifts away from the real list and order day brings shortages or surplus stock. One rule: any number you see in a manual spreadsheet and not in the EPLAN list is untrustworthy. Also match this training example's order numbers against the Data Portal or the vendor catalogue before any real purchase."><b>⚠️ خطای رایج:</b> نگه‌داشتن یک فایل Excel دستی کنار پروژه. به‌محض اولین تغییر نقشه، اکسلِ دستی از لیستِ واقعی جدا می‌شود و روز سفارش، کمبود قطعه یا خرید اضافه رقم می‌خورد. یک قاعده: هر عددی که در اکسل دستی می‌بینی و در لیست EPLAN نیست، غیرقابل‌اعتماد است. شماره‌های سفارش این مثال آموزشی را هم قبل از خرید واقعی، با دیتا پورتال یا کاتالوگ سازنده تطبیق بده.</div>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-file-export"></i> <span data-en="Step 3 — Terminal Diagram and Excel / PDF Export" data-fa="گام ۳: دیاگرام ترمینال و خروجی Excel و PDF">Step 3 — Terminal Diagram and Excel / PDF Export</span></h2>
+            <p class="card-text" data-fa="کارگاه با لیست قطعات قطعه می‌خرد، اما سیم‌کشی را با چیز دیگری اجرا می‌کند: دیاگرام ترمینال. نوع گزارش <span class=&quot;inline-code&quot;>Terminal diagram</span> را روی صفحه جدید درج کن؛ هر ترمینال <span class=&quot;inline-code&quot;>-X1</span> با سیم مبدأ، مقصد، شماره صفحه و شماره کابل می‌آید — همان برگه‌ای که تکنسین تابلوساز با یک نگاه اجرا می‌کند." data-en="The shop floor buys with the parts list but wires with something else: the terminal diagram. Insert the <span class=&quot;inline-code&quot;>Terminal diagram</span> report type on a new page; every terminal of <span class=&quot;inline-code&quot;>-X1</span> arrives with its wire source, destination, page number and cable number — the one sheet the panel technician executes at a glance.">کارگاه با لیست قطعات قطعه می‌خرد، اما سیم‌کشی را با چیز دیگری اجرا می‌کند: دیاگرام ترمینال. نوع گزارش <span class="inline-code">Terminal diagram</span> را روی صفحه جدید درج کن؛ هر ترمینال <span class="inline-code">-X1</span> با سیم مبدأ، مقصد، شماره صفحه و شماره کابل می‌آید — همان برگه‌ای که تکنسین تابلوساز با یک نگاه اجرا می‌کند.</p>
+            <div class="formula-link">Project data → Reports → New report → Terminal diagram</div>
+            <p class="card-text" data-fa="و برای بیرون از اتاق طراحی، دو خروجی پایه:" data-en="And for everything outside the design room, two base exports:">و برای بیرون از اتاق طراحی، دو خروجی پایه:</p>
+            <div class="formula-link">Project data → Export → Excel</div>
+            <div class="formula-link">Project data → Print → PDF (all reports)</div>
+            <figure class="article-figure mid">
+                <div class="img-frame"><img src="eplan-bom-export.jpg" alt="خروجی BOM در EPLAN — دیالوگ Export to Excel با فایل Pump-Panel-BOM.xlsx، دیاگرام ترمینال X1 با مبدأ و مقصد سیم‌ها و خروجی PDF گروهی همه گزارش‌ها" width="1120" height="820" loading="lazy"></div>
+                <figcaption><b data-en="Fig. 2 — " data-fa="شکل ۲ — ">شکل ۲ — </b><span data-en="Exporting the BOM to Excel for procurement, the terminal diagram of -X1 for the shop floor, and the batch PDF for management and the archive." data-fa="خروجی Excel از BOM برای واحد خرید، دیاگرام ترمینال X1 برای کارگاه و PDF گروهی همه گزارش‌ها برای مدیریت و آرشیو">خروجی Excel از BOM برای واحد خرید، دیاگرام ترمینال X1 برای کارگاه و PDF گروهی همه گزارش‌ها برای مدیریت و آرشیو</span></figcaption>
+            </figure>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-industry"></i> <span data-en="A Real Example: From Drawing to Purchase Order in Ten Minutes" data-fa="مثال واقعی: از نقشه تا سفارش خرید در ده دقیقه">A Real Example: From Drawing to Purchase Order in Ten Minutes</span></h2>
+            <p class="card-text" data-fa="به تابلوی چهار پمپ برگردیم. گزارش لیست قطعات را روی صفحه <span class=&quot;inline-code&quot;>(=G01+A1/7.1)</span> می‌سازیم: EPLAN از صفحات 1.3 تا 1.5 همه دستگاه‌ها را می‌خواند — چهار کلید محافظ موتور، چهار کنتاکتور با رکورد <span class=&quot;inline-code&quot;>3RT2016-1BB41</span>، چهار رله حرارتی، ترمینال‌های <span class=&quot;inline-code&quot;>-X1</span> و کابل تغذیه — و جدول را با جمع تعداد پر می‌کند. خروجی Excel را برای خرید می‌فرستیم؛ واحد خرید بدون یک تماس تلفنی می‌تواند کل سفارش را به تأمین‌کننده بدهد. دیاگرام ترمینال را چاپ می‌کنیم و روی میز کارگاه می‌گذاریم؛ تکنسین برای هر سیم، شماره ترمینال مبدأ و مقصد را از همان برگه می‌خواند." data-en="Back to our four-pump panel. We create the parts list on page <span class=&quot;inline-code&quot;>(=G01+A1/7.1)</span>: EPLAN reads every device from pages 1.3 through 1.5 — four motor protection breakers, four contactors with the <span class=&quot;inline-code&quot;>3RT2016-1BB41</span> record, four overload relays, the <span class=&quot;inline-code&quot;>-X1</span> terminals and the power cable — and fills the table with summed quantities. We send the Excel export to procurement; without a single phone call they can place the whole order with the supplier. We print the terminal diagram and put it on the shop-floor desk; for every wire the technician reads origin and destination terminals right off that sheet.">به تابلوی چهار پمپ برگردیم. گزارش لیست قطعات را روی صفحه <span class="inline-code">(=G01+A1/7.1)</span> می‌سازیم: EPLAN از صفحات 1.3 تا 1.5 همه دستگاه‌ها را می‌خواند — چهار کلید محافظ موتور، چهار کنتاکتور با رکورد <span class="inline-code">3RT2016-1BB41</span>، چهار رله حرارتی، ترمینال‌های <span class="inline-code">-X1</span> و کابل تغذیه — و جدول را با جمع تعداد پر می‌کند. خروجی Excel را برای خرید می‌فرستیم؛ واحد خرید بدون یک تماس تلفنی می‌تواند کل سفارش را به تأمین‌کننده بدهد. دیاگرام ترمینال را چاپ می‌کنیم و روی میز کارگاه می‌گذاریم؛ تکنسین برای هر سیم، شماره ترمینال مبدأ و مقصد را از همان برگه می‌خواند.</p>
+            <p class="card-text" data-fa="عدد را مقایسه کن: تهیه‌ی همین برگه‌ها به روش دستی — تایپ اکسل، چک عدد به عدد و بازنویسی بعد از هر تغییر — معمولاً نیم‌روز کار است و همیشه با نقشه اختلاف دارد؛ در روش گزارش‌محور حدود ده دقیقه طول می‌کشد و ریاضی‌اش با نقشه یک تکه است. برای شرکتی که ماهی چند تابلو می‌سازد، یعنی چند روز کاری در ماه." data-en="Compare the numbers: producing the same paperwork by hand — typing spreadsheets, checking cell by cell and rewriting after every change — usually costs half a day and always disagrees with the drawing; the report-driven route takes about ten minutes and its arithmetic is fused to the drawing. For a company building several panels a month, that is several working days every month.">عدد را مقایسه کن: تهیه‌ی همین برگه‌ها به روش دستی — تایپ اکسل، چک عدد به عدد و بازنویسی بعد از هر تغییر — معمولاً نیم‌روز کار است و همیشه با نقشه اختلاف دارد؛ در روش گزارش‌محور حدود ده دقیقه طول می‌کشد و ریاضی‌اش با نقشه یک تکه است. برای شرکتی که ماهی چند تابلو می‌سازد، یعنی چند روز کاری در ماه.</p>
+            <p class="card-text" data-fa="اما یک هشدار مهندسی: گزارش فقط به اندازه‌ی دیتای زیرش درست است؛ اگر رکورد قطعه‌ای شماره سفارش نداشته باشد، لیست هم همان را خالی گزارش می‌دهد. قبل از گرفتن خروجی نهایی، یک بار <span class=&quot;inline-code&quot;>Project data → Check project</span> را اجرا کن تا رکوردهای ناقص و دستگاه‌های بی‌قطعه قبل از رسیدن به خرید پیدا شوند." data-en="One engineering warning, though: a report is only as good as the data beneath it; if a part record lacks its order number, the list faithfully reports an empty cell. Before the final export, run <span class=&quot;inline-code&quot;>Project data → Check project</span> once, so incomplete records and record-less devices are caught before they reach procurement.">اما یک هشدار مهندسی: گزارش فقط به اندازه‌ی دیتای زیرش درست است؛ اگر رکورد قطعه‌ای شماره سفارش نداشته باشد، لیست هم همان را خالی گزارش می‌دهد. قبل از گرفتن خروجی نهایی، یک بار <span class="inline-code">Project data → Check project</span> را اجرا کن تا رکوردهای ناقص و دستگاه‌های بی‌قطعه قبل از رسیدن به خرید پیدا شوند.</p>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-pen-to-square"></i> <span data-en="Today's Exercise" data-fa="تمرین امروز">Today's Exercise</span></h2>
+            <p class="card-text" data-fa="در پروژه‌ی <span class=&quot;inline-code&quot;>Training-Pump-Control</span> چهار کار انجام بده: (۱) یک صفحه‌ی جدید از نوع Overviews با شناسه <span class=&quot;inline-code&quot;>(=G01+A1/7.1)</span> بساز و با <span class=&quot;inline-code&quot;>Project data → Reports → New report → List of parts</span> گزارش لیست قطعات را درج کن؛ (۲) در تنظیمات گزارش، ستون‌ها را به تعداد، شماره قطعه، شماره سفارش و سازنده محدود کن و گروه‌بندی را بر اساس سازنده بگذار؛ (۳) با <span class=&quot;inline-code&quot;>Project data → Export → Excel</span> خروجی <span class=&quot;inline-code&quot;>BOM-Pump-Control.xlsx</span> را بگیر و ردیف‌های جدول مقاله را با خروجی خودت مقایسه کن؛ (۴) دیاگرام ترمینال <span class=&quot;inline-code&quot;>-X1</span> را درج کن و مطمئن شو شماره ترمینال‌های ۱ تا ۱۲ با سیم‌کشی نقشه‌ی فرمان می‌خواند." data-en="Do four things in the <span class=&quot;inline-code&quot;>Training-Pump-Control</span> project: (1) create a new Overviews page with the full name <span class=&quot;inline-code&quot;>(=G01+A1/7.1)</span> and insert the parts list via <span class=&quot;inline-code&quot;>Project data → Reports → New report → List of parts</span>; (2) in the report settings, limit the columns to quantity, part number, order number and manufacturer, and group by manufacturer; (3) export <span class=&quot;inline-code&quot;>BOM-Pump-Control.xlsx</span> via <span class=&quot;inline-code&quot;>Project data → Export → Excel</span> and compare the article's table rows with your own output; (4) insert the <span class=&quot;inline-code&quot;>-X1</span> terminal diagram and check that terminals 1 through 12 agree with the control-circuit wiring.">در پروژه‌ی <span class="inline-code">Training-Pump-Control</span> چهار کار انجام بده: (۱) یک صفحه‌ی جدید از نوع Overviews با شناسه <span class="inline-code">(=G01+A1/7.1)</span> بساز و با <span class="inline-code">Project data → Reports → New report → List of parts</span> گزارش لیست قطعات را درج کن؛ (۲) در تنظیمات گزارش، ستون‌ها را به تعداد، شماره قطعه، شماره سفارش و سازنده محدود کن و گروه‌بندی را بر اساس سازنده بگذار؛ (۳) با <span class="inline-code">Project data → Export → Excel</span> خروجی <span class="inline-code">BOM-Pump-Control.xlsx</span> را بگیر و ردیف‌های جدول مقاله را با خروجی خودت مقایسه کن؛ (۴) دیاگرام ترمینال <span class="inline-code">-X1</span> را درج کن و مطمئن شو شماره ترمینال‌های ۱ تا ۱۲ با سیم‌کشی نقشه‌ی فرمان می‌خواند.</p>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title"><i class="fas fa-flag-checkered"></i> <span data-en="Summary" data-fa="جمع‌بندی">Summary</span></h2>
+            <p class="card-text" data-fa="در این قسمت نقشه به کاغذ رسید: تولید لیست قطعات با New report روی صفحه‌ی Overviews، تنظیم ستون‌ها و گروه‌بندی در تنظیمات گزارش، منطق جمع تعداد و ترمینال‌های چند-قطبی، دیاگرام ترمینال برای کارگاه، و خروجی Excel و PDF برای گردش خرید. قاعده‌ی ماندگار این قسمت: BOM دستی وجود ندارد — هر عددی که به خرید می‌رسد، باید از نقشه بیرون آمده باشد، و بیرون‌آمدن از نقشه یعنی از EPLAN. در قسمت بعد از دنیای آموزش به دنیای ساخت می‌رویم: طراحی یک تابلو کنترل واقعی، قدم به قدم." data-en="In this part the drawing turned into paperwork: generating the parts list with New report on an Overviews page, configuring columns and grouping in the report settings, the quantity logic including multi-pole terminals, the terminal diagram for the shop floor, and the Excel and PDF exports for procurement. The lasting rule of this part: no manual BOM exists — every number that reaches procurement must have come out of the drawing, and coming out of the drawing means coming out of EPLAN. In the next part we step from the training world into the building world: designing a real control panel, step by step.">در این قسمت نقشه به کاغذ رسید: تولید لیست قطعات با New report روی صفحه‌ی Overviews، تنظیم ستون‌ها و گروه‌بندی در تنظیمات گزارش، منطق جمع تعداد و ترمینال‌های چند-قطبی، دیاگرام ترمینال برای کارگاه، و خروجی Excel و PDF برای گردش خرید. قاعده‌ی ماندگار این قسمت: BOM دستی وجود ندارد — هر عددی که به خرید می‌رسد، باید از نقشه بیرون آمده باشد، و بیرون‌آمدن از نقشه یعنی از EPLAN. در قسمت بعد از دنیای آموزش به دنیای ساخت می‌رویم: طراحی یک تابلو کنترل واقعی، قدم به قدم.</p>
+        </div>
+
+        <div class="teaser-card">
+            <h3><i class="fas fa-forward"></i> <span data-en="Next Part: A Real Panel Project — Hands-On" data-fa="قسمت بعد: طراحی تابلو کنترل واقعی — پروژه عملی">Next Part: A Real Panel Project — Hands-On</span></h3>
+            <p data-en="Tomorrow we gather everything into one real project: panel structure, page plan, layout, wiring workflow and the commissioning checklist — from a blank sheet to an energized panel." data-fa="فردا همه‌ی آموخته‌ها را در یک پروژه‌ی واقعی جمع می‌کنیم: ساختار تابلو، نقشه‌ی صفحات، چیدمان، گردش سیم‌کشی و چک‌لیست راه‌اندازی — از صفحه‌ی سفید تا تابلوی برق‌دار.">فردا همه‌ی آموخته‌ها را در یک پروژه‌ی واقعی جمع می‌کنیم: ساختار تابلو، نقشه‌ی صفحات، چیدمان، گردش سیم‌کشی و چک‌لیست راه‌اندازی — از صفحه‌ی سفید تا تابلوی برق‌دار.</p>
+            <p class="tomorrow" data-en="📅 See you tomorrow!" data-fa="📅 فردا منتظرتان هستیم!">📅 فردا منتظرتان هستیم!</p>
+        </div>
+        <div class="pager">
+            <a href="eplan-part05.html"><i class="fas fa-arrow-right" style="transform:rotate(180deg)"></i> <span data-en="Part 5: Parts Management &amp; Macros" data-fa="قسمت ۵: مدیریت قطعات و کتابخانه‌ها">Part 5: Parts Management &amp; Macros</span></a>
+            <span class="locked"><span data-en="Part 7: Real Panel Project — tomorrow" data-fa="قسمت ۷: پروژه عملی تابلو — فردا">Part 7: Real Panel Project — tomorrow</span> <i class="fas fa-lock"></i></span>
+        </div>
+
+</main>
+</main>
+</main>
+<script>
+
+const PAGE_TITLES = { en: 'Documentation &amp; Parts List and BOM | Part 6 of 10', fa: 'مستندسازی — لیست قطعات و BOM | قسمت ۶ از ۱۰' };
+const META_DESC = { en: 'Part 6 of the zero-to-hero EPLAN series: generating the parts list straight from the drawing, configuring columns and grouping, the terminal diagram for the shop floor, and clean Excel and PDF exports for procurement.', fa: 'قسمت ششم سری آموزش صفر تا صد EPLAN: تولید خودکار لیست قطعات از دل نقشه، تنظیم ستون‌ها و گروه‌بندی گزارش، دیاگرام ترمینال برای کارگاه و خروجی تمیز Excel و PDF برای خرید.' };
+
+let currentLang = localStorage.getItem('karatech-lang') || 'en';
+
+function updateStaticTexts() {
+    document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${currentLang}`);
+    });
+    const backIcon = document.querySelector('#backBtn i');
+    const treeArrows = document.querySelectorAll('.tree-link .arrow');
+    if(currentLang === 'fa') {
+        if(backIcon) backIcon.style.transform = 'rotate(180deg)';
+        treeArrows.forEach(arr => arr.style.transform = 'rotate(180deg)');
+    } else {
+        if(backIcon) backIcon.style.transform = 'rotate(0deg)';
+        treeArrows.forEach(arr => arr.style.transform = 'rotate(0deg)');
+    }
+}
+
+function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('karatech-lang', lang);
+    document.body.classList.toggle('rtl', lang === 'fa');
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.title = PAGE_TITLES[lang];
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META_DESC[lang]);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    updateStaticTexts();
+    updateDateTime();
+}
+
+function updateDateTime() {
+    const now = new Date();
+    const timeOpts = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+    const dateOpts = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('timeDisplay').textContent = now.toLocaleTimeString(currentLang === 'fa' ? 'fa-IR' : 'en-GB', timeOpts);
+    document.getElementById('dateDisplay').textContent = now.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', dateOpts);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+setLang(currentLang);
+setInterval(updateDateTime, 1000);
+</script>
+</body>
+</html>
